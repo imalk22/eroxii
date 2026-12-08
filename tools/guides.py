@@ -12,20 +12,20 @@ GUIDES = [
  {"slug": "website-cost-sri-lanka", "date": "2026-12-08", "read": 7, "tag": "Websites", "c": "--green", "i": "browser",
   "title": "How Much Does a Website Cost in Sri Lanka? (2027 Guide)",
   "h1": "How much does a website cost in Sri Lanka?",
-  "desc": "A clear 2027 guide to website prices in Sri Lanka: landing pages, business sites and online shops, plus domain, hosting and the hidden costs to plan for.",
-  "lede": "Website quotes in Sri Lanka can range from a few thousand rupees to several lakhs. Here's what actually drives the price, what you should expect at each level, and the yearly costs most people forget.",
+  "desc": "What really affects the cost of a website in Sri Lanka: features, design, content and integrations, plus the yearly costs to plan for and how to compare quotes.",
+  "lede": "Website quotes in Sri Lanka vary widely, and two quotes for \"a website\" can describe very different things. Here's what actually drives the cost, what you get at each level, and the yearly costs most people forget.",
   "body": """
 <h2 id="short-answer">The short answer</h2>
-<p>The price depends far more on <strong>what the website needs to do</strong> than on how many pages it has. As a rough guide for professionally built sites in 2026–27:</p>
+<p>The cost depends far more on <strong>what the website needs to do</strong> than on how many pages it has. Here are the four common levels, what each includes and how long they usually take:</p>
 <div class="tbl-wrap"><table>
-<thead><tr><th>Type of website</th><th>What you get</th><th>Typical price range</th></tr></thead>
+<thead><tr><th>Type of website</th><th>What you get</th><th>Typical timeline</th></tr></thead>
 <tbody>
-<tr><td><b>Landing page</b> (1–3 pages)</td><td>One clear offer, WhatsApp/call buttons, contact form, mobile-first design</td><td>LKR 25,000 – 75,000</td></tr>
-<tr><td><b>Business website</b> (5–10 pages)</td><td>Services, about, gallery, blog, booking or enquiry forms, basic SEO, you can edit it yourself</td><td>LKR 75,000 – 250,000</td></tr>
-<tr><td><b>Online shop</b></td><td>Products, cart, online payments or cash on delivery, stock, order emails</td><td>LKR 150,000 – 600,000+</td></tr>
-<tr><td><b>Custom web app / portal</b></td><td>Logins, dashboards, integrations (inventory, HR, payments)</td><td>LKR 400,000+</td></tr>
+<tr><td><b>Landing page</b> (1–3 pages)</td><td>One clear offer, WhatsApp/call buttons, contact form, mobile-first design</td><td>1–2 weeks</td></tr>
+<tr><td><b>Business website</b> (5–10 pages)</td><td>Services, about, gallery, blog, booking or enquiry forms, basic SEO, you can edit it yourself</td><td>2–4 weeks</td></tr>
+<tr><td><b>Online shop</b></td><td>Products, cart, online payments or cash on delivery, stock, order emails</td><td>4–8 weeks</td></tr>
+<tr><td><b>Custom web app / portal</b></td><td>Logins, dashboards, integrations (inventory, HR, payments)</td><td>6+ weeks</td></tr>
 </tbody></table></div>
-<p class="note">These are broad market ranges to help you budget, not a quote. Two sites with the same page count can differ a lot in price because of features, content and integrations.</p>
+<p class="note">Every project is quoted to its scope. Two sites with the same number of pages can differ a lot because of features, content and integrations, which is why a fixed price list rarely tells you the real cost.</p>
 
 <h2 id="what-drives-price">What actually drives the price</h2>
 <ul>
