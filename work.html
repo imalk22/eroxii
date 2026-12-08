@@ -12,15 +12,15 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/data.js"></script>
 <!-- seo:start -->
-<link rel="canonical" href="https://www.eroxii.space/work.html">
+<link rel="canonical" href="https://www.eroxii.space/work">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eroxii">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="en_LK">
-<link rel="alternate" hreflang="en" href="https://www.eroxii.space/work.html">
-<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/work.html">
-<meta property="og:url" content="https://www.eroxii.space/work.html">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/work">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/work">
+<meta property="og:url" content="https://www.eroxii.space/work">
 <meta property="og:title" content="Portfolio: Websites, Ads &amp; Branding | Eroxii">
 <meta property="og:description" content="Websites, web tools, POS systems, Facebook ad campaigns, branding and AI creatives built by Eroxii for clients in Sri Lanka and around the world.">
 <meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
@@ -37,7 +37,7 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <div class="crumbs r"><a href="index.html">Home</a><span>/</span><span>Work</span></div>
+      <div class="crumbs r"><a href="/">Home</a><span>/</span><span>Work</span></div>
       <h1 class="h2 r" style="--d:1">The work. <span class="soft">All of it.</span></h1>
       <p class="sub r" style="--d:2" id="count"></p>
     </div>
@@ -60,7 +60,7 @@
   <section style="padding-top:0">
     <div class="wrap"><div class="cta-band g r">
       <div><p class="eyebrow">Your project next?</p><h2 class="h2">Let's add yours.</h2></div>
-      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="contact.html">Start a project</a></div>
+      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="/contact">Start a project</a></div>
     </div></div>
   </section>
 </main>
@@ -78,7 +78,7 @@ $("#count").textContent=`${ALL.length} pieces across ${WORK.length} categories: 
 $("#wseg").insertAdjacentHTML("beforeend",`<button aria-pressed="true" data-f="all">All</button>`+WORK.map(w=>`<button aria-pressed="false" data-f="${w.k}">${w.t}</button>`).join(""));
 $("#mason").innerHTML=ALL.map((it,i)=>`<button class="shot g" data-i="${i}" data-k="${it.k}"><div class="ph wide"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy" decoding="async"></div><div class="cap"><b>${esc(it.sub||it.kt)}</b><span>${esc(it.cap.split(" · ").pop())}</span></div></button>`).join("");
 let visible=ALL.map((_,i)=>i);
-const filter=k=>{visible=[];$$("#mason .shot").forEach(s=>{const on=k==="all"||s.dataset.k===k;s.classList.toggle("hide",!on);if(on)visible.push(+s.dataset.i)});history.replaceState(null,"",k==="all"?"work.html":"#"+k)};
+const filter=k=>{visible=[];$$("#mason .shot").forEach(s=>{const on=k==="all"||s.dataset.k===k;s.classList.toggle("hide",!on);if(on)visible.push(+s.dataset.i)});history.replaceState(null,"",k==="all"?"/work":"#"+k)};
 const seg=$("#wseg"),thumb=seg.querySelector(".thumb");
 const move=()=>{const b=seg.querySelector('[aria-pressed="true"]');thumb.style.width=b.offsetWidth+"px";thumb.style.transform=`translateX(${b.offsetLeft}px)`;b.scrollIntoView({block:"nearest",inline:"center"})};
 const pick=k=>{seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===k));move();filter(k)};
@@ -98,7 +98,7 @@ let lx=null;lb.addEventListener("touchstart",e=>lx=e.touches[0].clientX,{passive
 lb.addEventListener("touchend",e=>{if(lx===null)return;const dx=e.changedTouches[0].clientX-lx;if(Math.abs(dx)>50)show(li+(dx<0?1:-1));lx=null});
 
 // Project cards → case-study pages
-$("#grid").innerHTML=PROJECTS.map((p,i)=>`<a class="card g r" style="--c:${col(p.c)};--d:${i%2}" href="project.html?p=${p.slug}">
+$("#grid").innerHTML=PROJECTS.map((p,i)=>`<a class="card g r" style="--c:${col(p.c)};--d:${i%2}" href="/project?p=${p.slug}">
   <div class="top"><span class="ic">${ico(p.i)}</span>${p.url?`<span class="chip"><span class="dot"></span>Live</span>`:""}</div>
   <div class="card-body"><div class="tt"><h3>${esc(p.t)}</h3><span class="kind">${esc(p.k)}</span></div><p>${esc(p.d)}</p>
   <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}<span class="tag" style="margin-left:auto;color:var(--blue-ink)">Case study →</span></div></div></a>`).join("");

@@ -12,15 +12,15 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/data.js"></script>
 <!-- seo:start -->
-<link rel="canonical" href="https://www.eroxii.space/services.html">
+<link rel="canonical" href="https://www.eroxii.space/services">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eroxii">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="en_LK">
-<link rel="alternate" hreflang="en" href="https://www.eroxii.space/services.html">
-<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/services.html">
-<meta property="og:url" content="https://www.eroxii.space/services.html">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/services">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/services">
+<meta property="og:url" content="https://www.eroxii.space/services">
 <meta property="og:title" content="Web Design, Facebook Ads &amp; Social Media Services | Eroxii">
 <meta property="og:description" content="Facebook &amp; Instagram ads, social media management, graphic design, AI creatives, website design, POS systems and mobile apps for businesses in any country. Free quote.">
 <meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
@@ -37,7 +37,7 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <div class="crumbs r"><a href="index.html">Home</a><span>/</span><span>Services</span></div>
+      <div class="crumbs r"><a href="/">Home</a><span>/</span><span>Services</span></div>
       <h1 class="h2 r" style="--d:1">Everything your brand needs. <span class="soft">Done properly.</span></h1>
       <p class="sub r" style="--d:2">Nine services, one studio. Pick one, or let us run the whole thing: page, posts, ads, website and the systems behind them.</p>
       <div class="svc-nav r" style="--d:3" id="svcnav"></div>
@@ -58,7 +58,7 @@
   <section style="padding-top:0">
     <div class="wrap"><div class="cta-band g r">
       <div><p class="eyebrow">Pricing</p><h2 class="h2">Quoted to your scope.</h2><p class="sub">Every business is different, so every quote is too. The consultation is free and comes with no obligation.</p></div>
-      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="contact.html">Get a free quote</a><a class="btn btn-ghost" href="https://wa.me/94779730549" target="_blank" rel="noopener">WhatsApp us</a></div>
+      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="/contact">Get a free quote</a><a class="btn btn-ghost" href="https://wa.me/94779730549" target="_blank" rel="noopener">WhatsApp us</a></div>
     </div></div>
   </section>
 </main>
@@ -68,14 +68,14 @@ $("#svclist").innerHTML=SERVICES.map((s,i)=>{const d=SERVICE_DETAILS[i];return `
  <article class="svc-detail g r" id="${slug(s.t)}" style="scroll-margin-top:90px">
   <div><span class="ic" style="--c:${col(s.c)}">${ico(s.i)}</span><h3>${s.t}</h3><p>${s.d}</p>
    <div class="meta-row"><div class="meta"><b>Timeline</b>${d.time}</div><div class="meta"><b>Best for</b>${d.best}</div></div>
-   <div class="ctas" style="justify-content:flex-start;margin-top:24px"><a class="btn btn-primary btn-sm" href="contact.html?service=${encodeURIComponent(s.t)}">Get a quote</a><a class="btn btn-ghost btn-sm" href="${d.link||"work.html#"+d.tab}">${d.linkText||"See related work"} ${ico("arrow")}</a></div></div>
+   <div class="ctas" style="justify-content:flex-start;margin-top:24px"><a class="btn btn-primary btn-sm" href="/contact?service=${encodeURIComponent(s.t)}">Get a quote</a><a class="btn btn-ghost btn-sm" href="${d.link||"/work#"+d.tab}">${d.linkText||"See related work"} ${ico("arrow")}</a></div></div>
   <div><p class="group-label" style="margin-left:0">What's included</p><ul class="incl">${d.incl.map(x=>`<li>${ico("check")}${x}</li>`).join("")}</ul>
    <p style="font-size:13px;color:var(--faint);margin-top:18px">${s.x}</p></div>
   <div class="pkgs" style="--c:${col(s.c)}">${PACKAGES[i].map(([pitch,items,bill],k)=>{const n=tierNames(i)[k];return `
    <div class="pkg${k===1?" rec":""}"><div class="ptop"><h4>${n}</h4>${k===1?'<span class="rtag">Recommended</span>':""}</div>
     <p class="pitch">${pitch}</p>${bill?`<p class="bill">${bill}</p>`:""}
     <ul>${items.map(x=>`<li>${ico("check")}${x}</li>`).join("")}</ul>
-    <a class="btn ${k===1?"btn-primary":"btn-ghost"} btn-sm" href="contact.html?service=${encodeURIComponent(s.t)}&package=${encodeURIComponent(n)}">Get a ${n} quote</a></div>`}).join("")}</div>
+    <a class="btn ${k===1?"btn-primary":"btn-ghost"} btn-sm" href="/contact?service=${encodeURIComponent(s.t)}&package=${encodeURIComponent(n)}">Get a ${n} quote</a></div>`}).join("")}</div>
  </article>`}).join("");
 $("#steps").innerHTML=[["target","Discover","We learn your goals, audience and numbers, then agree on one clear target.","--blue"],["pen","Design","Brand look, content and page layouts, shaped around your customer.","--purple"],["browser","Build","Sites, systems, tracking and campaigns, built and tested before launch.","--green"],["chart","Launch & grow","We go live, report monthly and keep optimising.","--orange"]]
  .map((x,i)=>`<article class="svc g r" style="--d:${i%3};min-height:220px"><span class="ic" style="--c:var(${x[3]})">${ico(x[0])}</span><h3>${String(i+1).padStart(2,"0")} · ${x[1]}</h3><p>${x[2]}</p></article>`).join("");

@@ -15,7 +15,7 @@ PAGES = {
                    "Eroxii is a web design and digital marketing agency working with businesses worldwide, from Sri Lanka to the UK, US, Australia and the Middle East. Ads, social media, websites, POS and apps.", True, "1.0"),
     "services.html": ("Web Design, Facebook Ads & Social Media Services | Eroxii",
                       "Facebook & Instagram ads, social media management, graphic design, AI creatives, website design, POS systems and mobile apps for businesses in any country. Free quote.", True, "0.9"),
-    "hr.html": ("HR & Attendance System for Small Businesses | Eroxii HR Suite",
+    "hr-suite.html": ("HR & Attendance System for Small Businesses | Eroxii HR Suite",
                 "Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka & worldwide.", True, "0.9"),
     "work.html": ("Portfolio: Websites, Ads & Branding | Eroxii",
                   "Websites, web tools, POS systems, Facebook ad campaigns, branding and AI creatives built by Eroxii for clients in Sri Lanka and around the world.", True, "0.8"),
@@ -53,6 +53,11 @@ BUSINESS = {
 }
 
 
+def page_url(name):
+    """Clean URL (vercel.json cleanUrls): contact.html -> /contact, index.html -> /"""
+    return f"{SITE}/" if name == "index.html" else f"{SITE}/{name[:-5]}"
+
+
 def services_catalog():
     src = (ROOT / "assets/data.js").read_text(encoding="utf-8")
     names = re.findall(r'\{t:"([^"]+)",c:"[^"]+",i:"[^"]+",d:"([^"]+)"', src.split("const SERVICES=[", 1)[1].split("];", 1)[0])
@@ -68,7 +73,7 @@ def faq():
 
 
 def block(name, title, desc, indexed):
-    url = f"{SITE}/" if name == "index.html" else f"{SITE}/{name}"
+    url = page_url(name)
     e = lambda s: html.escape(s, quote=True)
     tags = []
     if title:
@@ -111,8 +116,8 @@ def main():
     src = (ROOT / "assets/data.js").read_text(encoding="utf-8")
     projects = re.findall(r'\{t:"([^"]+)",k:', src.split("const PROJECTS=[", 1)[1].split("];", 1)[0])
     slug = lambda t: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", t.lower().replace("&", "and")))
-    urls = [(f"{SITE}/" if n == "index.html" else f"{SITE}/{n}", pr) for n, (_, _, ix, pr) in PAGES.items() if ix and pr]
-    urls += [(f"{SITE}/project.html?p={slug(t)}", "0.5") for t in projects]
+    urls = [(page_url(n), pr) for n, (_, _, ix, pr) in PAGES.items() if ix and pr]
+    urls += [(f"{SITE}/project?p={slug(t)}", "0.5") for t in projects]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)
         + "</urlset>\n", encoding="utf-8")

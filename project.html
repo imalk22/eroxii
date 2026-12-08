@@ -37,7 +37,7 @@ const links=[p.url&&`<a class="btn btn-primary" href="${p.url}" target="_blank" 
              p.gh&&`<a class="btn btn-ghost" href="https://github.com/imalk22/${p.gh}" target="_blank" rel="noopener">${ico("gh")} View code</a>`].filter(Boolean).join("");
 $("#case").innerHTML=`
 <section class="page-hero" style="padding-bottom:0"><div class="wrap" style="--c:${col(p.c)}">
-  <div class="crumbs r"><a href="index.html">Home</a><span>/</span><a href="work.html#projects">Work</a><span>/</span><span>${esc(p.t)}</span></div>
+  <div class="crumbs r"><a href="/">Home</a><span>/</span><a href="/work#projects">Work</a><span>/</span><span>${esc(p.t)}</span></div>
   <div class="case-hero">
     <div><p class="eyebrow r" style="--d:1">${esc(p.k)}</p><h1 class="h2 r" style="--d:2">${esc(p.t)}</h1><p class="sub r" style="--d:3">${esc(p.d)}</p>
       ${links?`<div class="ctas r" style="--d:4;justify-content:flex-start">${links}</div>`:""}</div>
@@ -63,13 +63,13 @@ $("#case").innerHTML=`
   ${m?`<div class="head" style="margin:clamp(56px,8vw,96px) 0 28px"><p class="eyebrow r">In detail</p><h2 class="h2 r" style="--d:1">Screens, <span class="soft">desktop and mobile.</span></h2></div>
    <div class="masonry" id="slides">${m.slides.map(n=>`<button class="shot g r" data-src="concepts/studio/web/tools-0${n}.jpg"><div class="ph wide"><img src="concepts/studio/web/tools-0${n}.jpg" alt="${esc(p.t)} screen" loading="lazy"></div></button>`).join("")}</div>`:""}
   <div class="pager" style="margin-top:clamp(56px,8vw,96px)">
-    <a class="g r" href="project.html?p=${prev.slug}"><span>← Previous</span><b>${esc(prev.t)}</b></a>
-    <a class="g r" href="project.html?p=${next.slug}"><span>Next →</span><b>${esc(next.t)}</b></a>
+    <a class="g r" href="/project?p=${prev.slug}"><span>← Previous</span><b>${esc(prev.t)}</b></a>
+    <a class="g r" href="/project?p=${next.slug}"><span>Next →</span><b>${esc(next.t)}</b></a>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="cta-band g r">
   <div><p class="eyebrow">Like this?</p><h2 class="h2">Let's build yours.</h2></div>
-  <div class="ctas" style="margin:0"><a class="btn btn-primary" href="contact.html">Start a project</a><a class="btn btn-ghost" href="work.html">More work</a></div>
+  <div class="ctas" style="margin:0"><a class="btn btn-primary" href="/contact">Start a project</a><a class="btn btn-ghost" href="/work">More work</a></div>
 </div></div></section>`;
 watch(document);
 const lb=$("#lb");

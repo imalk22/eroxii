@@ -232,15 +232,15 @@
 @media (max-width:620px){.mods{grid-template-columns:1fr}.wbars{gap:5px;padding:12px}}
 </style>
 <!-- seo:start -->
-<link rel="canonical" href="https://www.eroxii.space/hr.html">
+<link rel="canonical" href="https://www.eroxii.space/hr-suite">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eroxii">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="en_LK">
-<link rel="alternate" hreflang="en" href="https://www.eroxii.space/hr.html">
-<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/hr.html">
-<meta property="og:url" content="https://www.eroxii.space/hr.html">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/hr-suite">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/hr-suite">
+<meta property="og:url" content="https://www.eroxii.space/hr-suite">
 <meta property="og:title" content="HR &amp; Attendance System for Small Businesses | Eroxii HR Suite">
 <meta property="og:description" content="Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka &amp; worldwide.">
 <meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
@@ -257,11 +257,11 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <div class="crumbs r"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>HR Suite</span></div>
+      <div class="crumbs r"><a href="/">Home</a><span>/</span><a href="/services">Services</a><span>/</span><span>HR Suite</span></div>
       <p class="eyebrow r">Eroxii HR Suite</p>
       <h1 class="h2 r" style="--d:1">Run your people, <span class="soft">not paperwork.</span></h1>
       <p class="sub r" style="--d:2">Attendance, leave, onboarding, employee files and performance reviews in one simple system, set up around your company's own rules. Your staff clock in from their phones, and you see everything from one dashboard.</p>
-      <div class="ctas r" style="--d:3;justify-content:flex-start"><a class="btn btn-primary" href="#demo">Try the live demo</a><a class="btn btn-ghost" href="contact.html?service=HR%20%26%20Attendance%20Systems">Book a free walkthrough <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="ctas r" style="--d:3;justify-content:flex-start"><a class="btn btn-primary" href="#demo">Try the live demo</a><a class="btn btn-ghost" href="/contact?service=HR%20%26%20Attendance%20Systems">Book a free walkthrough <svg class="i"><use href="#i-arrow"/></svg></a></div>
       <div class="hr-pills r" style="--d:4"><span class="skill g">Mobile clock-in</span><span class="skill g">Leave approvals</span><span class="skill g">Tasks & reminders</span><span class="skill g">Onboarding</span><span class="skill g">Employee files</span><span class="skill g">Performance reviews</span><span class="skill g">Payroll-ready reports</span></div>
     </div>
   </section>
@@ -429,7 +429,7 @@
   <section style="padding-top:0">
     <div class="wrap"><div class="cta-band g r">
       <div><p class="eyebrow">Ready when you are</p><h2 class="h2">Let's set up your HR system.</h2><p class="sub">Tell us your team size and how you track attendance today. We'll show you the system with your own policies in a free walkthrough.</p></div>
-      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="contact.html?service=HR%20%26%20Attendance%20Systems">Book a walkthrough</a><a class="btn btn-ghost" href="https://wa.me/94779730549?text=Hi%20Eroxii%2C%20I%27m%20interested%20in%20the%20HR%20Suite." target="_blank" rel="noopener">WhatsApp us</a></div>
+      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="/contact?service=HR%20%26%20Attendance%20Systems">Book a walkthrough</a><a class="btn btn-ghost" href="https://wa.me/94779730549?text=Hi%20Eroxii%2C%20I%27m%20interested%20in%20the%20HR%20Suite." target="_blank" rel="noopener">WhatsApp us</a></div>
     </div></div>
   </section>
 </main>
@@ -457,7 +457,7 @@ const PLANS=[
  {n:"Business",p:"Monthly, per active employee",pop:1,f:["Everything in Starter","Onboarding & e-signatures","Employee records & documents","Performance reviews","Payroll-ready exports"]},
  {n:"Custom build",p:"One-time project + optional care plan",f:["Built around your exact workflows","Your branding and domain","Integrations with your systems","Hosted by you or by us","Source code handover"]}];
 $("#plans").innerHTML=PLANS.map((p,i)=>`<article class="plan g r${p.pop?" pop":""}" style="--d:${i}">${p.pop?'<span class="tag">Most teams start here</span>':""}<h3>${p.n}</h3><p class="pr">${p.p}</p>
-  <ul>${p.f.map(x=>`<li>${ico("check")}${x}</li>`).join("")}</ul><a class="btn ${p.pop?"btn-primary":"btn-ghost"}" href="contact.html?service=HR%20%26%20Attendance%20Systems">Get a quote</a></article>`).join("");
+  <ul>${p.f.map(x=>`<li>${ico("check")}${x}</li>`).join("")}</ul><a class="btn ${p.pop?"btn-primary":"btn-ghost"}" href="/contact?service=HR%20%26%20Attendance%20Systems">Get a quote</a></article>`).join("");
 const HRFAQ=[
  ["Do my staff need to install an app?","No. It works in the phone's browser and can be added to the home screen like an app. A native Android/iOS app is available on a custom build."],
  ["How do you stop people clocking in from home?","You choose the rule. Phone clock-in can be limited to your office area (location), to a QR code at reception, or allowed remotely with a note. Managers see the method on every entry."],

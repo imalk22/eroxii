@@ -1,7 +1,9 @@
 // Shared shell: icon sprite, wallpaper, header, footer, theme, toast, WhatsApp + assistant.
 // Load synchronously right after <body>; page scripts can then use $, $$, esc, ico, col, io, watch, toast.
 (function(){try{const s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s}catch(e){}})();
-const PAGES=[["services.html","Services"],["hr.html","HR Suite"],["work.html","Work"],["how-we-work.html","How we work"],["about.html","About us"],["contact.html","Contact"]];
+// Current page path without .html or trailing slash, for highlighting the menu
+const CUR_PATH=location.pathname.replace(/\.html$/,"").replace(/\/$/,"")||"/";
+const PAGES=[["/services","Services"],["/hr-suite","HR Suite"],["/work","Work"],["/how-we-work","How we work"],["/about","About us"],["/contact","Contact"]];
 /* Loading screen: full on the first page of a visit, a quick fade after that. */
 (function(){let seen=false;try{seen=sessionStorage.getItem("ld")==="1";sessionStorage.setItem("ld","1")}catch(e){}
   document.body.insertAdjacentHTML("afterbegin",`<div class="loader${seen?" quick":""}" id="loader" role="status" aria-label="Loading"><div class="ld-in">
@@ -60,14 +62,14 @@ document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="
 </svg>
 <div class="wall" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><span class="orb d"></span></div>
 <header class="nav" id="nav"><div class="wrap">
-  <a href="index.html" class="brand" aria-label="Eroxii, home"><svg><use href="#logo"/></svg>eroxii</a>
-  <nav class="nav-links" aria-label="Pages">${PAGES.map(([h,t])=>`<a href="${h}"${h===document.body.dataset.page+".html"?' aria-current="page"':""}>${t}</a>`).join("")}</nav>
-  <div class="nav-right"><button class="icon-btn" id="theme" aria-label="Toggle dark mode"></button><a href="contact.html" class="btn btn-primary btn-sm">Get a quote</a>
+  <a href="/" class="brand" aria-label="Eroxii, home"><svg><use href="#logo"/></svg>eroxii</a>
+  <nav class="nav-links" aria-label="Pages">${PAGES.map(([h,t])=>`<a href="${h}"${h===CUR_PATH?' aria-current="page"':""}>${t}</a>`).join("")}</nav>
+  <div class="nav-right"><button class="icon-btn" id="theme" aria-label="Toggle dark mode"></button><a href="/contact" class="btn btn-primary btn-sm">Get a quote</a>
     <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
 </div></header>
 <div class="menu-dim" id="menuDim"></div>
-<nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">${PAGES.map(([h,t],i)=>`<a href="${h}" style="--i:${i}"${h===document.body.dataset.page+".html"?' aria-current="page"':""}>${t}<svg class="i"><use href="#i-chev-r"/></svg></a>`).join("")}
-  <a href="contact.html" class="btn btn-primary" style="--i:${PAGES.length}">Get a free quote</a></nav>`);
+<nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">${PAGES.map(([h,t],i)=>`<a href="${h}" style="--i:${i}"${h===CUR_PATH?' aria-current="page"':""}>${t}<svg class="i"><use href="#i-chev-r"/></svg></a>`).join("")}
+  <a href="/contact" class="btn btn-primary" style="--i:${PAGES.length}">Get a free quote</a></nav>`);
 /* ===== Helpers ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -97,13 +99,13 @@ const toast=(t)=>{$("#toastTxt").textContent=t;$("#toast").classList.add("show")
 
 document.addEventListener("DOMContentLoaded",()=>{
 document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap">
-  <div class="foot-brand"><a href="index.html" class="brand"><svg><use href="#logo"/></svg>eroxii</a><p>Build · Brand · Scale. Digital marketing, design and web development from Colombo, for clients worldwide.</p></div>
+  <div class="foot-brand"><a href="/" class="brand"><svg><use href="#logo"/></svg>eroxii</a><p>Build · Brand · Scale. Digital marketing, design and web development from Colombo, for clients worldwide.</p></div>
   <div class="foot-cols">
-   <div><b>Studio</b><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div>
-   <div><b>Explore</b><a href="work.html#projects">Projects</a><a href="how-we-work.html">How we work</a><a href="index.html#faq">FAQ</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="quote.html">Quotation</a></div>
+   <div><b>Studio</b><a href="/services">Services</a><a href="/work">Work</a><a href="/about">About us</a><a href="/contact">Contact</a></div>
+   <div><b>Explore</b><a href="/work#projects">Projects</a><a href="/how-we-work">How we work</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/quote">Quotation</a></div>
    <div><b>Connect</b><a href="https://wa.me/94779730549" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:eroxiilk@gmail.com">eroxiilk@gmail.com</a><a href="https://www.linkedin.com/in/imesh-samintha/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/imalk22" target="_blank" rel="noopener">GitHub</a></div>
   </div>
- </div><div class="wrap foot-base"><span>© <span id="yr"></span> Eroxii</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+ </div><div class="wrap foot-base"><span>© <span id="yr"></span> Eroxii</span><span><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></span></div></footer>
 <div class="bot g" id="bot" role="dialog" aria-label="Eroxii assistant" aria-hidden="true">
   <div class="bot-h"><span class="bot-av"><svg class="i"><use href="#i-spark"/></svg></span>
     <div class="t"><b>Eroxii Assistant</b><span><span class="dot"></span>Online · We reply on WhatsApp</span></div>
@@ -131,7 +133,7 @@ const INTENTS=[
   [/\bpos\b|billing|cashier|inventory|barcode|restaurant|pharmacy|shop system/i,()=>"We set up complete POS systems for restaurants, pharmacies, fashion and electronics stores. That covers billing, inventory, barcode and receipt printers, staff training and after-sales support. You can see real screens in the Work section, under POS Systems."],
   [/page|business manager|account|verify|recover|hack|disabled/i,()=>"We handle Facebook page and Business Manager setup, roles, verification and account security, and we help with recovery issues too. If your account is having trouble right now, message us directly.<br>"+waLink("Hi, I need help with my Facebook page/account: ")],
   [/\bads?\b|meta|facebook|instagram|boost|campaign|leads?|sales|tiktok|google/i,()=>"We plan and run Facebook & Instagram campaigns built around your goal, whether that's sales, leads or bookings. We test creatives and audiences, then move budget to what works. Google and TikTok ads are available too. What do you sell, and who's your ideal customer?"],
-  [/\bhr\b|hrm|attendance|clock.?in|leave|payroll|employee|staff|onboard|timesheet|shift|to-?do|reminder|task/i,()=>`Yes, our HR Suite covers attendance (phone clock-in with location or QR), leave approvals, staff tasks with reminders, onboarding, employee records, performance reviews and payroll-ready reports. There's a free live demo you can try right now.<br><a class="inline" style="background:var(--blue)" href="hr.html#demo">Try the HR demo</a>`],
+  [/\bhr\b|hrm|attendance|clock.?in|leave|payroll|employee|staff|onboard|timesheet|shift|to-?do|reminder|task/i,()=>`Yes, our HR Suite covers attendance (phone clock-in with location or QR), leave approvals, staff tasks with reminders, onboarding, employee records, performance reviews and payroll-ready reports. There's a free live demo you can try right now.<br><a class="inline" style="background:var(--blue)" href="/hr-suite#demo">Try the HR demo</a>`],
   [/pattern|print|t-?shirt|tee|textile|fabric|wrapping|repeat/i,()=>"Yes, we design seamless patterns. Send us your icons or logo and we'll turn them into repeats (tossed, half-drop, brick, hexagon, radial and more) for tees, totes, packaging and gift wrap. You get print-ready SVG, PNG and PDF files. There are 20 samples in Work, under Patterns."],
   [/design|post|creative|logo|brand|banner|flyer|story/i,()=>"We design social posts, stories, banners, ad creatives and logos, all in one consistent brand look. There are samples in the Work section, under Branding & Posts and AI Creatives."],
   [/social|content|manage|management|calendar|grow/i,()=>"Social media management includes a content calendar, design, posting, replies to your community and monthly reports. Your pages keep growing while you focus on the business."],

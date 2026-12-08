@@ -9,7 +9,7 @@ const SERVICES=[
   {t:"POS Systems",c:"--teal",i:"pos",d:"Complete point-of-sale for retail, restaurants and pharmacies: billing, inventory and barcode printing.",x:"Setup · Hardware · Staff training · Support"},
   {t:"Mobile Apps",c:"--red",i:"phone",d:"iOS and Android apps built for performance, from design through to App Store and Play Store release.",x:"Flutter · React Native · Store submission"},
   {t:"Web Tools & Services",c:"--ink-2",i:"wrench",d:"Calculators, dashboards and small tools that bring in customers or save your team hours every week.",x:"Custom tools · Integrations · Automation"},
-  {t:"HR & Attendance Systems",c:"--indigo",i:"user",d:"One place for attendance, leave, staff tasks and reminders, onboarding, documents and performance reviews, set up for your company's policies and your team's phones.",x:"Clock in/out · Leave · Tasks & reminders · Onboarding · Payroll-ready reports",link:"hr.html"}
+  {t:"HR & Attendance Systems",c:"--indigo",i:"user",d:"One place for attendance, leave, staff tasks and reminders, onboarding, documents and performance reviews, set up for your company's policies and your team's phones.",x:"Clock in/out · Leave · Tasks & reminders · Onboarding · Payroll-ready reports",link:"/hr-suite"}
 ];
 const n=(p,k)=>Array.from({length:k},(_,i)=>`images/${p}-${i+1}`);
 const WORK=[
@@ -106,7 +106,7 @@ const SERVICE_DETAILS=[
  {incl:["POS software setup","Inventory & barcode","Receipt & label printers","Multi-store & warehouses","Staff training","After-sales support"],time:"1–2 weeks",best:"Retail, restaurants, pharmacies",tab:"pos"},
  {incl:["App UX & UI design","Flutter / React Native build","Login, payments & push","Admin dashboard","Store submission","Updates & maintenance"],time:"6–14 weeks",best:"Products & services on the go",tab:"mobile"},
  {incl:["Calculators & estimators","Dashboards & reports","Forms & automations","API integrations","Multi-language support","Hosting & maintenance"],time:"1–4 weeks",best:"Lead gen & internal tools",tab:"tools"},
- {incl:["Mobile clock in/out (GPS or QR)","Leave requests & approvals","Onboarding & e-signatures","Employee files & documents","Performance reviews & KPIs","Payroll-ready attendance reports"],time:"2–6 weeks",best:"Teams of 10 to 500",link:"hr.html",linkText:"Try the live demo"}
+ {incl:["Mobile clock in/out (GPS or QR)","Leave requests & approvals","Onboarding & e-signatures","Employee files & documents","Performance reviews & KPIs","Payroll-ready attendance reports"],time:"2–6 weeks",best:"Teams of 10 to 500",link:"/hr-suite",linkText:"Try the live demo"}
 ];
 // Case-study extras keyed by project title: live screenshot id + matching Web Tools slides.
 const CASE_MEDIA={"Genetics Fitness":{shot:"genetics",slides:[4,5,6]},"TinWise":{shot:"tinwise",slides:[1,2,3]},"Bitloom":{shot:"bitloom",slides:[7,8]},"CIT Student Hub":{shot:"cithub",slides:[9]}};
@@ -137,7 +137,7 @@ const TEAM=[
 /* ===== Packages: Launch / Grow / Scale per service (same order as SERVICES) ===== */
 // Each tier: [short pitch, what's included]. Prices are quoted per project.
 const TIER_NAMES=["Launch","Grow","Scale"];
-// HR Suite keeps its own plan names (same as hr.html)
+// HR Suite keeps its own plan names (same as /hr-suite)
 const tierNames=i=>SERVICES[i].t.startsWith("HR")?["Starter","Business","Custom build"]:TIER_NAMES;
 const PACKAGES=[
  [["Test ads with a small budget",["1 campaign, 1 audience set","3 ad creatives & copy","Meta Pixel setup","Monthly report"]],
