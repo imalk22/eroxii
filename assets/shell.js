@@ -2,8 +2,8 @@
 // Load synchronously right after <body>; page scripts can then use $, $$, esc, ico, col, io, watch, toast.
 (function(){try{const s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s}catch(e){}})();
 // Current page path without .html or trailing slash, for highlighting the menu
-const CUR_PATH=location.pathname.replace(/\.html$/,"").replace(/\/$/,"")||"/";
-const PAGES=[["/services","Services"],["/hr-suite","HR Suite"],["/work","Work"],["/how-we-work","How we work"],["/about","About us"],["/contact","Contact"]];
+const CUR_PATH=(location.pathname.replace(/\.html$/,"").replace(/\/$/,"")||"/").replace(/^\/guides\/.+/,"/guides");
+const PAGES=[["/services","Services"],["/hr-suite","HR Suite"],["/work","Work"],["/how-we-work","How we work"],["/about","About us"],["/guides","Guides"],["/contact","Contact"]];
 /* Loading screen: full on the first page of a visit, a quick fade after that. */
 (function(){let seen=false;try{seen=sessionStorage.getItem("ld")==="1";sessionStorage.setItem("ld","1")}catch(e){}
   document.body.insertAdjacentHTML("afterbegin",`<div class="loader${seen?" quick":""}" id="loader" role="status" aria-label="Loading"><div class="ld-in">
@@ -102,7 +102,7 @@ document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap">
   <div class="foot-brand"><a href="/" class="brand"><svg><use href="#logo"/></svg>eroxii</a><p>Build · Brand · Scale. Digital marketing, design and web development from Colombo, for clients worldwide.</p></div>
   <div class="foot-cols">
    <div><b>Studio</b><a href="/services">Services</a><a href="/work">Work</a><a href="/about">About us</a><a href="/contact">Contact</a></div>
-   <div><b>Explore</b><a href="/work#projects">Projects</a><a href="/how-we-work">How we work</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/quote">Quotation</a></div>
+   <div><b>Explore</b><a href="/work#projects">Projects</a><a href="/how-we-work">How we work</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/quote">Quotation</a></div>
    <div><b>Connect</b><a href="https://wa.me/94779730549" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:eroxiilk@gmail.com">eroxiilk@gmail.com</a><a href="https://www.linkedin.com/in/imesh-samintha/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/imalk22" target="_blank" rel="noopener">GitHub</a></div>
   </div>
  </div><div class="wrap foot-base"><span>© <span id="yr"></span> Eroxii</span><span><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></span></div></footer>

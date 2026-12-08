@@ -2,7 +2,9 @@
 
 Edit PAGES below, then run:  python tools/seo.py   (safe to re-run: it replaces its own block)
 """
-import datetime, html, json, pathlib, re
+import datetime, html, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from guides import GUIDES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.eroxii.space"
@@ -27,10 +29,16 @@ PAGES = {
                      "Get a free quote for web design, Facebook ads, social media or a POS system, wherever you are. WhatsApp +94 77 973 0549 or email eroxiilk@gmail.com.", True, "0.8"),
     "terms.html": ("Terms | Eroxii", "The terms for using the Eroxii website and working with the Eroxii studio.", True, "0.2"),
     "privacy.html": ("Privacy Policy | Eroxii", "How Eroxii handles your information, including under Sri Lanka's Personal Data Protection Act, No. 9 of 2022.", True, "0.2"),
+    "guides.html": ("Guides for Business Owners: Websites, HR & Facebook Ads | Eroxii",
+                    "Free, practical guides on website costs in Sri Lanka, staff attendance systems, Facebook ads for small businesses and more.", True, "0.8"),
     "project.html": (None, None, True, None),     # title/description set per project by the page itself
     "quote.html": ("Quotation | Eroxii", "Create an Eroxii quotation or invoice.", False, None),
     "404.html": ("Page not found | Eroxii", "This page could not be found.", False, None),
 }
+
+for _g in GUIDES:
+    PAGES[f"guides/{_g['slug']}.html"] = (f"{_g['title']} | Eroxii", _g["desc"], True, "0.7")
+GUIDE_BY_FILE = {f"guides/{g['slug']}.html": g for g in GUIDES}
 
 BUSINESS = {
     "@context": "https://schema.org",
@@ -84,10 +92,25 @@ def block(name, title, desc, indexed):
                  f'<meta property="og:title" content="{e(title)}">', f'<meta property="og:description" content="{e(desc)}">']
     tags += [f'<meta property="og:image" content="{OG_IMAGE}">', '<meta property="og:image:width" content="1200">',
              '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">',
-             '<link rel="icon" href="images/favicon.svg" type="image/svg+xml">', '<link rel="icon" href="images/icon-192.png" sizes="192x192">',
-             '<link rel="apple-touch-icon" href="images/apple-touch-icon.png">']
+             '<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">', '<link rel="icon" href="/images/icon-192.png" sizes="192x192">',
+             '<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">']
     if not indexed:
         tags.append('<meta name="robots" content="noindex">')
+    g = GUIDE_BY_FILE.get(name)
+    if g:
+        tags[1] = '<meta property="og:type" content="article">'
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
+               "datePublished": g["date"], "dateModified": g["date"], "image": OG_IMAGE, "mainEntityOfPage": url,
+               "author": {"@type": "Person", "name": "Imesh Samintha", "url": f"{SITE}/about"},
+               "publisher": {"@id": f"{SITE}/#business", "@type": "Organization", "name": "Eroxii", "logo": {"@type": "ImageObject", "url": f"{SITE}/images/icon-512.png"}}}
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE}/guides"},
+            {"@type": "ListItem", "position": 3, "name": g["h1"], "item": url}]}
+        faqld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}
+        for obj in (art, crumbs, faqld):
+            tags.append(f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>')
     if name == "index.html":
         tags.append('<meta name="msvalidate.01" content="750A2CE731771C964A707BC500D1311F">')  # Bing Webmaster Tools
         biz = dict(BUSINESS, hasOfferCatalog=services_catalog())
