@@ -1,7 +1,7 @@
 // Shared shell: icon sprite, wallpaper, header, footer, theme, toast, WhatsApp + assistant.
 // Load synchronously right after <body>; page scripts can then use $, $$, esc, ico, col, io, watch, toast.
 (function(){try{const s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s}catch(e){}})();
-const PAGES=[["services.html","Services"],["work.html","Work"],["how-we-work.html","How we work"],["about.html","About us"],["index.html#faq","FAQ"],["contact.html","Contact"]];
+const PAGES=[["services.html","Services"],["hr.html","HR Suite"],["work.html","Work"],["how-we-work.html","How we work"],["about.html","About us"],["contact.html","Contact"]];
 /* Loading screen: full on the first page of a visit, a quick fade after that. */
 (function(){let seen=false;try{seen=sessionStorage.getItem("ld")==="1";sessionStorage.setItem("ld","1")}catch(e){}
   document.body.insertAdjacentHTML("afterbegin",`<div class="loader${seen?" quick":""}" id="loader" role="status" aria-label="Loading"><div class="ld-in">
@@ -50,6 +50,10 @@ document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.9.6 3.1 2.3 3.5 5.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="m3.5 6.5 1.2 1.2 2-2.2M3.5 12l1.2 1.2 2-2.2M3.5 17.5l1.2 1.2 2-2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
   <symbol id="logo" viewBox="0 0 24 24"><path d="M4 3.2c0-.8.9-1.3 1.6-.9l15.3 8.8c.7.4.7 1.4 0 1.8L5.6 21.7c-.7.4-1.6-.1-1.6-.9v-5.5c0-.4.2-.7.5-.9L10 12 4.5 9.6A1 1 0 0 1 4 8.7Z" fill="url(#brandg)" stroke="none"/></symbol>
@@ -127,6 +131,7 @@ const INTENTS=[
   [/\bpos\b|billing|cashier|inventory|barcode|restaurant|pharmacy|shop system/i,()=>"We set up complete POS systems for restaurants, pharmacies, fashion and electronics stores. That covers billing, inventory, barcode and receipt printers, staff training and after-sales support. You can see real screens in the Work section, under POS Systems."],
   [/page|business manager|account|verify|recover|hack|disabled/i,()=>"We handle Facebook page and Business Manager setup, roles, verification and account security, and we help with recovery issues too. If your account is having trouble right now, message us directly.<br>"+waLink("Hi, I need help with my Facebook page/account: ")],
   [/\bads?\b|meta|facebook|instagram|boost|campaign|leads?|sales|tiktok|google/i,()=>"We plan and run Facebook & Instagram campaigns built around your goal, whether that's sales, leads or bookings. We test creatives and audiences, then move budget to what works. Google and TikTok ads are available too. What do you sell, and who's your ideal customer?"],
+  [/\bhr\b|hrm|attendance|clock.?in|leave|payroll|employee|staff|onboard|timesheet|shift|to-?do|reminder|task/i,()=>`Yes, our HR Suite covers attendance (phone clock-in with location or QR), leave approvals, staff tasks with reminders, onboarding, employee records, performance reviews and payroll-ready reports. There's a free live demo you can try right now.<br><a class="inline" style="background:var(--blue)" href="hr.html#demo">Try the HR demo</a>`],
   [/pattern|print|t-?shirt|tee|textile|fabric|wrapping|repeat/i,()=>"Yes, we design seamless patterns. Send us your icons or logo and we'll turn them into repeats (tossed, half-drop, brick, hexagon, radial and more) for tees, totes, packaging and gift wrap. You get print-ready SVG, PNG and PDF files. There are 20 samples in Work, under Patterns."],
   [/design|post|creative|logo|brand|banner|flyer|story/i,()=>"We design social posts, stories, banners, ad creatives and logos, all in one consistent brand look. There are samples in the Work section, under Branding & Posts and AI Creatives."],
   [/social|content|manage|management|calendar|grow/i,()=>"Social media management includes a content calendar, design, posting, replies to your community and monthly reports. Your pages keep growing while you focus on the business."],
@@ -139,11 +144,11 @@ const INTENTS=[
   [/who|about|founder|experience/i,()=>"Eroxii is a digital studio in Colombo, working with business owners since 2021, covering ads, design, websites and the systems behind them."],
   [/\b(thanks?|thank you|great|cool|ok|okay|nice)\b/i,()=>"You're welcome! Anything else I can help with?"]
 ];
-const CHIPS=["Services","Facebook ads","Website","POS system","Pricing","Talk to us"];
+const CHIPS=["Services","Facebook ads","Website","HR system","POS system","Pricing","Talk to us"];
 const log=$("#botlog"),bot=$("#bot"),botbtn=$("#botbtn");let botStarted=false;
 const add=(html,who)=>{const d=document.createElement("div");d.className="bub "+who;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d};
 function reply(q){const typing=document.createElement("div");typing.className="typing";typing.innerHTML="<i></i><i></i><i></i>";log.append(typing);log.scrollTop=log.scrollHeight;
-  let a;if(/^services?$|what do you do|offer/i.test(q))a="Here's what we do:<br>• Facebook & Instagram ads<br>• Facebook page management<br>• Social media management<br>• Post & creative design<br>• AI ad creatives<br>• Websites & web apps<br>• POS systems<br>• Mobile apps<br>• Web tools<br>Which one should we talk about?";
+  let a;if(/^services?$|what do you do|offer/i.test(q))a="Here's what we do:<br>• Facebook & Instagram ads<br>• Facebook page management<br>• Social media management<br>• Post & creative design<br>• AI ad creatives<br>• Websites & web apps<br>• POS systems<br>• Mobile apps<br>• Web tools<br>• HR &amp; attendance systems<br>Which one should we talk about?";
   else{const hit=INTENTS.find(([re])=>re.test(q));a=hit?hit[1]():`Good question. I'll pass it to the team so you get an accurate answer.<br>${waLink("Hi Eroxii, "+q)}`}
   setTimeout(()=>{typing.remove();add(a,"them")},650+Math.min(900,a.length*4))}
 function ask(q){q=q.trim();if(!q)return;add(esc(q),"me");reply(q)}
@@ -167,7 +172,8 @@ const form=$("#form");
 if(form){
   const sel=$("#f-svc");
   if(sel&&!sel.options.length)sel.innerHTML=SERVICES.map(s=>`<option>${s.t}</option>`).join("")+"<option>Something else</option>";
-  const pre=new URLSearchParams(location.search).get("service");if(pre&&sel)sel.value=pre;
+  const qs=new URLSearchParams(location.search),pre=qs.get("service"),pkg=qs.get("package");if(pre&&sel)sel.value=pre;
+  const msg=$("#f-msg");if(pkg&&msg&&!msg.value)msg.value=`I'm interested in the ${pkg} package${pre?" for "+pre:""}.\n\nAbout my business: `;
   form.addEventListener("submit",e=>{e.preventDefault();
     for(const el of form.querySelectorAll("[required]")){if(!el.value.trim()||(el.type==="email"&&!el.checkValidity())){el.focus();toast(el.type==="email"?"Enter a valid email":"Please fill this in");return}}
     const d=Object.fromEntries(new FormData(form));

@@ -8,7 +8,8 @@ const SERVICES=[
   {t:"Websites & Web Apps",c:"--green",i:"browser",d:"Responsive, SEO-ready sites that turn visitors into customers. Business sites, e-commerce, landing pages and booking.",x:"Next.js · React · WordPress"},
   {t:"POS Systems",c:"--teal",i:"pos",d:"Complete point-of-sale for retail, restaurants and pharmacies: billing, inventory and barcode printing.",x:"Setup · Hardware · Staff training · Support"},
   {t:"Mobile Apps",c:"--red",i:"phone",d:"iOS and Android apps built for performance, from design through to App Store and Play Store release.",x:"Flutter · React Native · Store submission"},
-  {t:"Web Tools & Services",c:"--ink-2",i:"wrench",d:"Calculators, dashboards and small tools that bring in customers or save your team hours every week.",x:"Custom tools · Integrations · Automation"}
+  {t:"Web Tools & Services",c:"--ink-2",i:"wrench",d:"Calculators, dashboards and small tools that bring in customers or save your team hours every week.",x:"Custom tools · Integrations · Automation"},
+  {t:"HR & Attendance Systems",c:"--indigo",i:"user",d:"One place for attendance, leave, staff tasks and reminders, onboarding, documents and performance reviews, set up for your company's policies and your team's phones.",x:"Clock in/out · Leave · Tasks & reminders · Onboarding · Payroll-ready reports",link:"hr.html"}
 ];
 const n=(p,k)=>Array.from({length:k},(_,i)=>`images/${p}-${i+1}`);
 const WORK=[
@@ -104,7 +105,8 @@ const SERVICE_DETAILS=[
  {incl:["UX & UI design","Responsive build (Next.js / WordPress)","On-page SEO & speed","Booking, shop & WhatsApp","CMS so you can edit content","Hosting, domain & launch"],time:"2–8 weeks",best:"Businesses & startups",tab:"web"},
  {incl:["POS software setup","Inventory & barcode","Receipt & label printers","Multi-store & warehouses","Staff training","After-sales support"],time:"1–2 weeks",best:"Retail, restaurants, pharmacies",tab:"pos"},
  {incl:["App UX & UI design","Flutter / React Native build","Login, payments & push","Admin dashboard","Store submission","Updates & maintenance"],time:"6–14 weeks",best:"Products & services on the go",tab:"mobile"},
- {incl:["Calculators & estimators","Dashboards & reports","Forms & automations","API integrations","Multi-language support","Hosting & maintenance"],time:"1–4 weeks",best:"Lead gen & internal tools",tab:"tools"}
+ {incl:["Calculators & estimators","Dashboards & reports","Forms & automations","API integrations","Multi-language support","Hosting & maintenance"],time:"1–4 weeks",best:"Lead gen & internal tools",tab:"tools"},
+ {incl:["Mobile clock in/out (GPS or QR)","Leave requests & approvals","Onboarding & e-signatures","Employee files & documents","Performance reviews & KPIs","Payroll-ready attendance reports"],time:"2–6 weeks",best:"Teams of 10 to 500",link:"hr.html",linkText:"Try the live demo"}
 ];
 // Case-study extras keyed by project title: live screenshot id + matching Web Tools slides.
 const CASE_MEDIA={"Genetics Fitness":{shot:"genetics",slides:[4,5,6]},"TinWise":{shot:"tinwise",slides:[1,2,3]},"Bitloom":{shot:"bitloom",slides:[7,8]},"CIT Student Hub":{shot:"cithub",slides:[9]}};
@@ -130,4 +132,42 @@ const TEAM=[
  {name:"Ruwan De Zoysa",photo:"images/team/ruwan.jpg"},
  {name:"Pavan Abeysooriya",photo:"images/team/pavan.jpg"},
  {name:"Ameesha Pathirana",photo:"images/team/ameesha.jpg"},
+];
+
+/* ===== Packages: Launch / Grow / Scale per service (same order as SERVICES) ===== */
+// Each tier: [short pitch, what's included]. Prices are quoted per project.
+const TIER_NAMES=["Launch","Grow","Scale"];
+// HR Suite keeps its own plan names (same as hr.html)
+const tierNames=i=>SERVICES[i].t.startsWith("HR")?["Starter","Business","Custom build"]:TIER_NAMES;
+const PACKAGES=[
+ [["Test ads with a small budget",["1 campaign, 1 audience set","3 ad creatives & copy","Meta Pixel setup","Monthly report"]],
+  ["Steady leads or sales every month",["Up to 3 campaigns incl. retargeting","6–9 creatives a month","A/B tests & weekly optimisation","Report every 2 weeks"]],
+  ["Full funnel for serious growth",["Prospecting, retargeting & lookalikes","12+ creatives a month","Catalogue / dynamic ads","Google or TikTok add-on","Weekly call & live dashboard"]]],
+ [["A clean, secure page",["Page setup or clean-up","Business Manager & roles","2FA on every admin","Profile & cover design"]],
+  ["A page ready to sell",["Everything in Launch","Shop & catalogue setup","WhatsApp & Instagram linked","Full page audit"]],
+  ["Multi-brand control",["Business Suite for several pages","Ad account & payment setup","Recovery support","Ongoing security checks"]]],
+ [["Show up consistently",["8 posts a month","1 platform","Captions & hashtags","Monthly report"]],
+  ["Grow an active audience",["16 posts + 4 stories a month","2 platforms","Content calendar","Replies in business hours"]],
+  ["Be everywhere, every day",["24+ posts a month","3 platforms incl. Reels planning","Daily community replies","Monthly strategy call","Works with your ads"]]],
+ [["Designs for this month",["10 post or ad designs","2 revisions each","Source files included"]],
+  ["A brand people remember",["Logo + brand kit","Colours, fonts & templates","20 launch designs"]],
+  ["A complete identity",["Logo system & brand guidelines","Seamless brand pattern","Flyers & packaging","Monthly design retainer"]]],
+ [["Try AI product shots",["5 AI images","1 product","Feed & story sizes"]],
+  ["A full product set",["15 images across 3 products","Ad-size variations","Background & colour edits"]],
+  ["Always-fresh creatives",["30+ images a month","Lifestyle scenes & posters","Creative testing sets","Marketplace-ready files"]]],
+ [["Get online fast",["1–3 page landing site","Mobile-first design","WhatsApp & contact form","Basic SEO","1 month support"]],
+  ["A site that brings customers",["5–10 page business site","Edit it yourself (CMS)","Booking or shop up to 50 products","Analytics & SEO setup","3 months support"]],
+  ["A custom web platform",["Custom e-commerce or web app","Payments & inventory integrations","Multi-language","Speed & security hardening","Ongoing care plan"]]],
+ [["One counter, ready to bill",["POS software setup","Product import","Receipt printer setup","Staff training"]],
+  ["A busy shop, under control",["Up to 3 counters","Barcode & label printing","Inventory & suppliers","Daily & monthly reports"]],
+  ["Many stores, one system",["Multi-store & warehouses","Custom reports","E-commerce or accounting link","Priority support"]]],
+ [["See your app before you build",["App UX & UI design","Clickable prototype","Feature plan & estimate"]],
+  ["Launch your first version",["Android & iOS app (Flutter)","Login & core features","Admin panel","Store submission"]],
+  ["A full app product",["Payments & push notifications","Analytics & dashboards","Roles & integrations","Updates & maintenance"]]],
+ [["One tool on your site",["Calculator, quiz or form","Embedded in your website","Mobile-friendly"]],
+  ["A tool your team uses daily",["Dashboard or multi-step tool","Saved data & exports","User logins"]],
+  ["Your own internal system",["Custom workflows & roles","API integrations","Multi-language","Hosting & maintenance"]]],
+ [["Attendance & leave, sorted",["Mobile clock-in (location or QR)","Leave requests & approvals","Staff tasks & reminders","Team dashboard","Monthly attendance reports","Email & WhatsApp support"],"Monthly, per active employee"],
+  ["Your full HR team in one app",["Everything in Launch","Onboarding & e-signatures","Employee records & documents","Performance reviews","Payroll-ready exports"],"Monthly, per active employee"],
+  ["Built around your company",["Your exact workflows","Your branding & domain","Integrations with your systems","Hosted by you or by us","Source code handover"],"One-time build + optional care plan"]]
 ];

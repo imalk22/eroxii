@@ -15,6 +15,8 @@ PAGES = {
                    "Eroxii is a web design and digital marketing agency working with businesses worldwide, from Sri Lanka to the UK, US, Australia and the Middle East. Ads, social media, websites, POS and apps.", True, "1.0"),
     "services.html": ("Web Design, Facebook Ads & Social Media Services | Eroxii",
                       "Facebook & Instagram ads, social media management, graphic design, AI creatives, website design, POS systems and mobile apps for businesses in any country. Free quote.", True, "0.9"),
+    "hr.html": ("HR & Attendance System for Small Businesses | Eroxii HR Suite",
+                "Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka & worldwide.", True, "0.9"),
     "work.html": ("Portfolio: Websites, Ads & Branding | Eroxii",
                   "Websites, web tools, POS systems, Facebook ad campaigns, branding and AI creatives built by Eroxii for clients in Sri Lanka and around the world.", True, "0.8"),
     "about.html": ("About Eroxii | Global Digital Studio, Based in Sri Lanka",

@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HR &amp; Attendance System for Small Businesses | Eroxii HR Suite</title>
+<meta name="description" content="Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka &amp; worldwide.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/data.js"></script>
+<style>
+.hr-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+/* ---------- Demo app ---------- */
+.app{display:grid;grid-template-columns:210px 1fr;border-radius:28px;overflow:hidden;min-height:560px}
+.app-side{padding:20px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.app-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:0 8px 16px}
+.app-brand .ic{width:34px;height:34px;border-radius:10px}
+.app-tab{display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:500;color:var(--ink-2);text-align:left;width:100%;transition:background .2s}
+.app-tab svg{width:18px;height:18px}
+.app-tab:hover{background:var(--line)}
+.app-tab[aria-selected="true"]{background:var(--blue);color:#fff}
+.app-side .demo-note{margin-top:auto;font-size:11.5px;color:var(--faint);padding:10px 8px 0;line-height:1.45}
+.app-side .reset{font-size:12px;color:var(--blue-ink);padding:6px 8px;text-align:left}
+.app-main{padding:24px clamp(18px,3vw,30px);min-width:0}
+.pane{display:none;animation:paneIn .5s var(--spring)}
+.pane.on{display:block}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px)}}
+.ph-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ph-row h3{font-size:22px;letter-spacing:-.03em}
+.ph-row p{font-size:13px;color:var(--muted)}
+.demo-badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi2{padding:16px;border-radius:18px;background:color-mix(in srgb,var(--surface) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.kpi2 span{font-size:12px;color:var(--muted)}
+.kpi2 b{display:block;font-size:26px;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+/* clock */
+.clock-card{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:16px}
+.clockface{padding:24px;border-radius:22px;background:linear-gradient(145deg,#0b1226,#1c2340);color:#fff;position:relative;overflow:hidden}
+.clockface::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.45),transparent 70%)}
+.clockface .now{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.clockface .date{font-size:14px;opacity:.7;margin-top:6px}
+.clockface .state{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px}
+.clockface .state i{width:9px;height:9px;border-radius:50%;background:#98989d}
+.clockface .state.in i{background:var(--green);box-shadow:0 0 0 4px rgba(48,209,88,.25)}
+.worked{font-size:13px;opacity:.75;margin-top:6px;font-variant-numeric:tabular-nums}
+.punch{margin-top:20px;height:52px;width:100%;border-radius:16px;font-size:16px;font-weight:600;color:#fff;background:var(--green);transition:transform .4s var(--spring),background .2s;position:relative;z-index:1}
+.punch.out{background:var(--red)}
+.punch:active{transform:scale(.97)}
+.method{padding:18px;border-radius:22px;background:color-mix(in srgb,var(--surface) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.method h4{font-size:14px;margin-bottom:10px}
+.mopts{display:grid;gap:8px}
+.mopt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;font-size:13.5px;text-align:left;width:100%;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s}
+.mopt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.mopt small{display:block;font-size:11.5px;color:var(--faint)}
+.mopt .ic{width:30px;height:30px;border-radius:9px}.mopt .ic svg{width:16px;height:16px}
+.log{list-style:none;display:grid;gap:6px}
+.log li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.log li span{color:var(--muted)}
+.empty{font-size:13px;color:var(--faint);padding:10px 2px}
+/* team */
+.team-tbl{border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.tr2{display:grid;grid-template-columns:1.6fr 1.1fr .8fr .8fr 104px;gap:10px;padding:11px 16px;align-items:center;font-size:13.5px}
+.tr2+.tr2{border-top:1px solid var(--line)}
+.tr2.th{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;background:color-mix(in srgb,var(--surface) 50%,transparent)}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av2{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+.who b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{font-size:11.5px;color:var(--faint)}
+.st{justify-self:start;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.st.in{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.st.late{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.st.leave{background:color-mix(in srgb,var(--indigo) 16%,transparent);color:var(--indigo)}
+.st.out{background:var(--line);color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+.filters2{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+/* leave */
+.leave-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.bal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.ring{padding:14px;border-radius:18px;text-align:center;background:color-mix(in srgb,var(--surface) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.ring svg{width:64px;height:64px}
+.ring b{display:block;font-size:13px;margin-top:6px}.ring span{font-size:11.5px;color:var(--faint)}
+.lform{display:grid;gap:10px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--surface) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.lform .two{gap:10px}
+.lform .field input,.lform .field select{padding:11px 13px;font-size:14px}
+.req{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 55%,transparent);font-size:13.5px}
+.req+.req{margin-top:8px}
+.req .t{flex:1;min-width:0}.req .t small{display:block;color:var(--faint);font-size:12px}
+.req .acts{display:flex;gap:6px}
+.mini-btn{height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+.mini-btn.ok{background:var(--green);color:#fff}.mini-btn.no{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+/* reports */
+.wbars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:220px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--surface) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.bar{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11.5px;color:var(--muted)}
+.wbars.static .bar i{animation:none}
+.bar i{width:100%;max-width:46px;flex:none;border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,var(--blue),color-mix(in srgb,var(--blue) 55%,#fff));transform-origin:bottom;animation:grow .9s var(--spring) both}
+.bar.today i{background:linear-gradient(180deg,var(--green),color-mix(in srgb,var(--green) 55%,#fff))}
+.bar b{color:var(--ink);font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleY(0)}}
+/* modules, pricing */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mod{padding:24px;border-radius:var(--r-lg);transition:transform .6s var(--spring)}
+.mod:hover{transform:translateY(-4px)}
+.mod h3{font-size:18px;letter-spacing:-.02em;margin-top:22px}
+.mod p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.mod ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.mod li{font-size:13px;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.mod li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);flex:none}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{padding:28px;border-radius:var(--r-lg);display:flex;flex-direction:column}
+.plan.pop{box-shadow:var(--edge),var(--shadow),inset 0 0 0 2px var(--blue)}
+.plan .tag{align-self:flex-start;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blue);color:#fff;margin-bottom:12px}
+.plan h3{font-size:22px;letter-spacing:-.03em}
+.plan .pr{font-size:15px;color:var(--muted);margin-top:4px}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px}
+.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.plan li svg{width:18px;height:18px;color:var(--green);flex:none;stroke-width:2.2}
+.plan .btn{margin-top:auto}
+@media (max-width:980px){.mods{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.app{grid-template-columns:1fr}
+  .app-side{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .app-brand{display:none}.app-side .demo-note{grid-column:1/-1;margin:2px 0 0;padding:0;text-align:center}
+  .app-tab{flex-direction:column;justify-content:center;gap:4px;height:58px;padding:4px;font-size:12px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+  .app-side .reset{grid-column:1/-1;text-align:center;padding:2px}}
+@media (max-width:620px){.app-main{padding:18px 14px}.ph-row h3{font-size:19px}}
+/* people */
+.pp-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:start}
+.plist{display:grid;gap:6px;max-height:430px;overflow:auto;padding-right:2px}
+.prow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;text-align:left;width:100%;background:color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.prow[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--blue)}
+.prow .t{flex:1;min-width:0}.prow b{display:block;font-size:13.5px}.prow small{font-size:12px;color:var(--faint)}
+.pprof{padding:18px;border-radius:20px;background:color-mix(in srgb,var(--surface) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.phead{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.phead .av2{width:52px;height:52px;font-size:20px}
+.phead div b{font-size:18px;display:block}.phead div span{font-size:13px;color:var(--muted)}
+.pfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.pfacts div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.pfacts b{display:block;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.pfacts span{font-size:13.5px}
+.docs{list-style:none;display:grid;gap:6px;margin-top:8px}
+.docs li{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.docs li svg{width:16px;height:16px;color:var(--blue)}.docs li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docs li small{color:var(--faint);font-size:11.5px}
+.upl{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--blue-ink);cursor:pointer}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+/* onboarding */
+.ob-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;align-items:start}
+.jlist{display:grid;gap:6px}
+.jstep{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.jstep+.jstep{margin-top:8px}
+.jstep .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--faint)}
+.jstep.done .n{background:var(--green);color:#fff;box-shadow:none}
+.jstep .n svg{width:14px;height:14px;stroke-width:3}
+.jstep .t{flex:1;min-width:0}.jstep b{font-size:14px;display:block}.jstep small{font-size:12px;color:var(--muted)}
+.sign{margin-top:10px;padding:12px;border-radius:12px;background:var(--surface);display:grid;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.sign .pol{max-height:84px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.5}
+.sign input[type=text]{border:0;border-bottom:1.5px solid var(--line);padding:6px 2px;font-size:18px;font-family:"Brush Script MT","Segoe Script",cursive;background:transparent;outline:none}
+.sign label{display:flex;gap:8px;align-items:center}
+.sigdone{font-family:"Brush Script MT","Segoe Script",cursive;font-size:20px;color:var(--ink)}
+.obhead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.obring{width:56px;height:56px;flex:none}
+/* reviews */
+.seg2{display:inline-flex;padding:3px;border-radius:11px;background:var(--line)}
+.seg2 button{height:30px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.seg2 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.rv-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.kpis2{display:grid;gap:8px}
+.kpirow{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.kpirow .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.kpirow .top span{color:var(--faint);font-weight:500;font-size:12px}
+.stars{display:flex;gap:4px;margin-top:8px}
+.stars button{width:34px;height:30px;border-radius:8px;font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.stars button.on{background:var(--c,var(--blue));color:#fff;box-shadow:none}
+.score{padding:18px;border-radius:20px;background:linear-gradient(145deg,#0b1226,#1c2340);color:#fff;display:flex;align-items:center;gap:16px}
+.score .big{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.score small{display:block;font-size:12px;opacity:.7}
+.score .grade{margin-left:auto;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
+.ta2{width:100%;border:0;border-radius:14px;padding:11px 13px;font:inherit;font-size:14px;background:color-mix(in srgb,var(--surface) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line);resize:vertical}
+.hist{display:flex;gap:8px;align-items:end;height:90px;margin-top:14px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.hist div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--faint);justify-content:flex-end;height:100%}
+.hist i{width:100%;max-width:34px;border-radius:6px;background:color-mix(in srgb,var(--blue) 55%,transparent)}
+.hist div:last-child i{background:var(--blue)}
+/* AI */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.letter{white-space:pre-wrap;font-size:13px;line-height:1.6;color:var(--ink-2);background:var(--surface);border-radius:12px;padding:0;max-height:300px;overflow:auto;font-family:Georgia,serif}
+.letter:not(:empty){padding:14px}
+.lacts{display:flex;gap:8px}
+.qa{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.qa .bub{max-width:92%;font-size:13.5px;padding:9px 13px}
+.qchips{display:flex;gap:6px;flex-wrap:wrap}
+.qchips button{height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--blue-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 35%,transparent)}
+.qform{display:flex;gap:8px}
+.qform .btn{width:auto;height:40px;margin:0;flex:none;padding:0 18px}
+.qform input{flex:1;min-width:0;border:0;border-radius:999px;padding:10px 14px;font-size:14px;background:color-mix(in srgb,var(--surface) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line);outline:none}
+@media (max-width:860px){.pp-grid,.ob-grid,.rv-grid,.ai-grid{grid-template-columns:1fr}.plist{max-height:none}}
+/* tasks */
+.newtask{margin-bottom:14px}
+.newtask summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
+.newtask summary::-webkit-details-marker{display:none}
+.newtask summary svg{width:16px;height:16px;stroke-width:2.4}
+.newtask textarea{width:100%;border:0;border-radius:14px;padding:11px 13px;font-size:14px;background:color-mix(in srgb,var(--surface) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line);resize:vertical;font:inherit}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.col{border-radius:18px;padding:12px;min-height:180px;background:color-mix(in srgb,var(--surface) 40%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.col.drop{box-shadow:inset 0 0 0 2px var(--blue)}
+.col h5{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:2px 4px 4px}
+.col h5 i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.col h5 span{margin-left:auto;font-weight:600;color:var(--faint)}
+.tcard{background:var(--surface);border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.05);cursor:grab;transition:transform .4s var(--spring),opacity .2s}
+.tcard.dragging{opacity:.45}
+.tcard.done .ttl{text-decoration:line-through;color:var(--faint)}
+.tcard .ttl{font-size:14px;font-weight:600;line-height:1.35}
+.tmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11.5px}
+.chip2{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:var(--line);color:var(--ink-2)}
+.chip2 svg{width:12px;height:12px}
+.chip2.over{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.chip2.today{background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange)}
+.chip2.bell{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue-ink)}
+.tav{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10.5px;font-weight:700;margin-left:auto}
+.tprog{height:5px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.tprog b{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .5s var(--spring)}
+.tck{list-style:none;margin-top:8px;display:grid;gap:4px}
+.tck label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink-2);cursor:pointer}
+.tck input{accent-color:var(--green);width:15px;height:15px}
+.tck input:checked+span{text-decoration:line-through;color:var(--faint)}
+.tacts{display:flex;gap:4px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.tbtn{height:28px;min-width:28px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2);transition:background .2s}
+.tbtn:hover{background:var(--line)}
+.tbtn svg{width:14px;height:14px}
+.tbtn.del{margin-left:auto;color:var(--faint)}
+@media (max-width:760px){.board{grid-template-columns:1fr}}
+@media (max-width:760px){.clock-card,.leave-grid{grid-template-columns:1fr}.tr2{grid-template-columns:1.6fr 1fr 96px}.tr2>:nth-child(3),.tr2>:nth-child(4){display:none}}
+@media (max-width:620px){.mods{grid-template-columns:1fr}.wbars{gap:5px;padding:12px}}
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://www.eroxii.space/hr.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eroxii">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="en_LK">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/hr.html">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/hr.html">
+<meta property="og:url" content="https://www.eroxii.space/hr.html">
+<meta property="og:title" content="HR &amp; Attendance System for Small Businesses | Eroxii HR Suite">
+<meta property="og:description" content="Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka &amp; worldwide.">
+<meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<!-- seo:end -->
+</head>
+<body data-page="hr">
+<script src="assets/shell.js"></script>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs r"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>HR Suite</span></div>
+      <p class="eyebrow r">Eroxii HR Suite</p>
+      <h1 class="h2 r" style="--d:1">Run your people, <span class="soft">not paperwork.</span></h1>
+      <p class="sub r" style="--d:2">Attendance, leave, onboarding, employee files and performance reviews in one simple system, set up around your company's own rules. Your staff clock in from their phones, and you see everything from one dashboard.</p>
+      <div class="ctas r" style="--d:3;justify-content:flex-start"><a class="btn btn-primary" href="#demo">Try the live demo</a><a class="btn btn-ghost" href="contact.html?service=HR%20%26%20Attendance%20Systems">Book a free walkthrough <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="hr-pills r" style="--d:4"><span class="skill g">Mobile clock-in</span><span class="skill g">Leave approvals</span><span class="skill g">Tasks & reminders</span><span class="skill g">Onboarding</span><span class="skill g">Employee files</span><span class="skill g">Performance reviews</span><span class="skill g">Payroll-ready reports</span></div>
+    </div>
+  </section>
+
+  <section id="demo" style="padding-top:0;scroll-margin-top:70px">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow r">Live demo</p><h2 class="h2 r" style="--d:1">Try it now. <span class="soft">No sign-up.</span></h2>
+        <p class="sub r" style="--d:2">Every feature is here to try: clock in, check the team board, request and approve leave, add tasks with reminders, browse employee files, onboard a new hire, run a performance review and draft HR letters. The demo uses sample data and saves only in your own browser.</p></div>
+      <div class="app g r" role="application" aria-label="HR Suite demo">
+        <nav class="app-side" role="tablist" aria-label="Demo sections">
+          <div class="app-brand"><span class="ic" style="--c:var(--indigo)"><svg class="i"><use href="#i-user"/></svg></span>HR Suite</div>
+          <button class="app-tab" role="tab" aria-selected="true" data-p="today"><svg class="i"><use href="#i-clock"/></svg>My day</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="team"><svg class="i"><use href="#i-grid"/></svg>Team today</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="leave"><svg class="i"><use href="#i-flag"/></svg>Leave</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="tasks"><svg class="i"><use href="#i-list"/></svg>Tasks</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="people"><svg class="i"><use href="#i-user"/></svg>People</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="onboard"><svg class="i"><use href="#i-check"/></svg>Onboarding</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="reviews"><svg class="i"><use href="#i-target"/></svg>Reviews</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="ai"><svg class="i"><use href="#i-spark"/></svg>Assistant</button>
+          <button class="app-tab" role="tab" aria-selected="false" data-p="reports"><svg class="i"><use href="#i-chart"/></svg>Reports</button>
+          <p class="demo-note">Demo with sample data. Nothing is sent anywhere.</p>
+          <button class="reset" id="reset" type="button">Reset demo</button>
+        </nav>
+        <div class="app-main">
+          <!-- My day -->
+          <div class="pane on" data-p="today">
+            <div class="ph-row"><div><h3>Good <span id="greet">day</span>, Alex</h3><p>Shift 9:00 – 17:30 · Marketing</p></div><span class="demo-badge">● Demo</span></div>
+            <div class="clock-card">
+              <div class="clockface"><div class="now" id="now">--:--</div><div class="date" id="date"></div>
+                <div class="state" id="state"><i></i><span>Not clocked in</span></div><div class="worked" id="worked">Worked today: 0h 00m</div>
+                <button class="punch" id="punch" type="button">Clock in</button></div>
+              <div class="method"><h4>Clock in with</h4><div class="mopts" id="mopts">
+                <button class="mopt" aria-pressed="true" data-m="Office geofence" type="button"><span class="ic" style="--c:var(--green)"><svg class="i"><use href="#i-pin"/></svg></span><div>Phone + location<small>Only inside your office area</small></div></button>
+                <button class="mopt" aria-pressed="false" data-m="QR at reception" type="button"><span class="ic" style="--c:var(--blue)"><svg class="i"><use href="#i-grid"/></svg></span><div>QR code<small>Scan the code at reception</small></div></button>
+                <button class="mopt" aria-pressed="false" data-m="Remote / WFH" type="button"><span class="ic" style="--c:var(--purple)"><svg class="i"><use href="#i-browser"/></svg></span><div>Work from home<small>Logged with a note</small></div></button>
+              </div></div>
+            </div>
+            <h4 style="font-size:14px;margin:4px 0 10px">Today's log</h4><ul class="log" id="log"></ul>
+          </div>
+          <!-- Team -->
+          <div class="pane" data-p="team">
+            <div class="ph-row"><div><h3>Team today</h3><p id="teamDate"></p></div><span class="demo-badge">● Sample staff</span></div>
+            <div class="cards" id="teamKpis" style="margin-bottom:16px"></div>
+            <div class="filters2" id="tfilter"><button class="pill g" aria-pressed="true" data-f="all">Everyone</button><button class="pill g" aria-pressed="false" data-f="in">In</button><button class="pill g" aria-pressed="false" data-f="late">Late</button><button class="pill g" aria-pressed="false" data-f="leave">On leave</button><button class="pill g" aria-pressed="false" data-f="out">Not in</button></div>
+            <div class="team-tbl"><div class="tr2 th"><span>Employee</span><span>Department</span><span>In</span><span>Hours</span><span>Status</span></div><div id="teamRows"></div></div>
+          </div>
+          <!-- Leave -->
+          <div class="pane" data-p="leave">
+            <div class="ph-row"><div><h3>Leave</h3><p>Request time off, then switch hats and approve it as the manager.</p></div><span class="demo-badge">● Demo</span></div>
+            <div class="bal" id="bal"></div>
+            <div class="leave-grid">
+              <form class="lform" id="lform">
+                <div class="field"><label for="lt">Leave type</label><select id="lt"><option>Annual</option><option>Sick</option><option>Casual</option></select></div>
+                <div class="two"><div class="field"><label for="lf">From</label><input id="lf" type="date" required></div><div class="field"><label for="lto">To</label><input id="lto" type="date" required></div></div>
+                <div class="field"><label for="lr">Reason (optional)</label><input id="lr" placeholder="Family event"></div>
+                <button class="btn btn-primary" type="submit" style="width:100%">Send request</button>
+              </form>
+              <div><h4 style="font-size:14px;margin-bottom:10px">Requests <span style="color:var(--faint);font-weight:500">· manager view</span></h4><div id="reqs"></div></div>
+            </div>
+          </div>
+          <!-- Tasks & reminders -->
+          <div class="pane" data-p="tasks">
+            <div class="ph-row"><div><h3>Tasks & reminders</h3><p>Your to-dos, checklists and reminders. Drag cards between columns.</p></div><span class="demo-badge">● Demo</span></div>
+            <div class="cards" id="tkKpis" style="margin-bottom:14px"></div>
+            <details class="newtask" id="newtask"><summary><svg class="i"><use href="#i-plus"/></svg>New task</summary>
+              <form class="lform" id="tform" style="margin-top:10px">
+                <div class="field"><label for="tt">Task</label><input id="tt" placeholder="e.g. Submit expense receipts" required maxlength="80"></div>
+                <div class="two"><div class="field"><label for="ta">Assign to</label><select id="ta"></select></div><div class="field"><label for="td">Due date</label><input id="td" type="date"></div></div>
+                <div class="two"><div class="field"><label for="tg">Tag</label><select id="tg"><option>Admin</option><option>Onboarding</option><option>Client</option><option>Training</option><option>Personal</option></select></div>
+                  <div class="field"><label for="trm">Reminder</label><select id="trm"><option value="">No reminder</option><option value="1m">In 1 minute (demo)</option><option value="due">On due date, 9:00</option><option value="before">1 day before, 9:00</option></select></div></div>
+                <div class="field"><label for="tc">Checklist (optional, one item per line)</label><textarea id="tc" rows="3" placeholder="Collect receipts&#10;Scan and upload"></textarea></div>
+                <button class="btn btn-primary" type="submit" style="width:100%">Add task</button>
+              </form></details>
+            <div class="board" id="board"></div>
+          </div>
+          <!-- People: directory, profile, documents -->
+          <div class="pane" data-p="people">
+            <div class="ph-row"><div><h3>People</h3><p>Every employee's profile and documents in one place.</p></div><span class="demo-badge">● Sample staff</span></div>
+            <div class="pp-grid">
+              <div><div class="field" style="margin-bottom:10px"><input id="psearch" placeholder="Search name or department" aria-label="Search people"></div>
+                <div class="plist" id="plist"></div></div>
+              <div class="pprof" id="pprof"></div>
+            </div>
+          </div>
+          <!-- Onboarding -->
+          <div class="pane" data-p="onboard">
+            <div class="ph-row"><div><h3>Onboarding</h3><p>Invite a new hire, then watch them complete each step.</p></div><span class="demo-badge">● Demo</span></div>
+            <div class="ob-grid">
+              <div><div class="jlist" id="jlist"></div>
+                <form class="lform" id="jform" style="margin-top:12px"><h4 style="font-size:14px">Invite a new hire</h4>
+                  <div class="field"><label for="jn">Full name</label><input id="jn" placeholder="e.g. Nethmi Perera" required maxlength="40"></div>
+                  <div class="two"><div class="field"><label for="jr">Role</label><input id="jr" placeholder="Designer" maxlength="30"></div><div class="field"><label for="jd">Start date</label><input id="jd" type="date"></div></div>
+                  <button class="btn btn-primary" type="submit" style="width:100%">Send portal invite</button></form></div>
+              <div id="jsteps"></div>
+            </div>
+          </div>
+          <!-- Reviews -->
+          <div class="pane" data-p="reviews">
+            <div class="ph-row"><div><h3>Performance review</h3><p id="rvSub">Quarterly review · Alex</p></div>
+              <div class="seg2" id="rvMode"><button type="button" aria-pressed="true" data-m="self">Self review</button><button type="button" aria-pressed="false" data-m="mgr">Manager review</button></div></div>
+            <div class="rv-grid">
+              <div class="kpis2" id="kpis"></div>
+              <div><div class="score" id="score"></div>
+                <div class="field" style="margin-top:12px"><label for="rvc">Comments</label><textarea id="rvc" rows="4" class="ta2" placeholder="What went well, and what to improve next quarter"></textarea></div>
+                <button class="btn btn-primary" id="rvSubmit" type="button" style="width:100%;margin-top:10px">Submit review</button>
+                <div class="hist" id="hist"></div></div>
+            </div>
+          </div>
+          <!-- AI-assisted HR -->
+          <div class="pane" data-p="ai">
+            <div class="ph-row"><div><h3>HR assistant</h3><p>Draft HR letters in seconds and answer staff questions from your policy.</p></div><span class="demo-badge">● Demo uses templates</span></div>
+            <div class="ai-grid">
+              <div class="lform"><h4 style="font-size:14px">Draft a letter</h4>
+                <div class="field"><label for="ltype">Letter</label><select id="ltype"><option value="confirm">Employment confirmation</option><option value="salary">Salary certificate</option><option value="leave">Leave approval</option><option value="experience">Experience letter</option><option value="welcome">Welcome letter</option></select></div>
+                <div class="field"><label for="lemp">Employee</label><select id="lemp"></select></div>
+                <button class="btn btn-primary" id="lgen" type="button" style="width:100%">Draft letter</button>
+                <div class="letter" id="letter" aria-live="polite"></div>
+                <div class="lacts" id="lacts" hidden><button class="btn btn-ghost btn-sm" id="lcopy" type="button">Copy</button><button class="btn btn-ghost btn-sm" id="ldl" type="button">Download</button></div></div>
+              <div class="lform"><h4 style="font-size:14px">Ask HR</h4>
+                <div class="qa" id="qa"></div>
+                <div class="qchips" id="qchips"></div>
+                <form class="qform" id="qform"><input id="qin" placeholder="Ask about leave, payday, WFH…" aria-label="Ask HR"><button class="btn btn-primary btn-sm" type="submit">Ask</button></form></div>
+            </div>
+          </div>
+          <!-- Reports -->
+          <div class="pane" data-p="reports">
+            <div class="ph-row"><div><h3>This week</h3><p>Hours worked per day, ready for payroll.</p></div><button class="btn btn-ghost btn-sm" id="csv" type="button">Download CSV</button></div>
+            <div class="cards" id="repKpis" style="margin-bottom:16px"></div>
+            <div class="wbars" id="bars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow r">What's inside</p><h2 class="h2 r" style="--d:1">Everything HR, <span class="soft">in one place.</span></h2>
+        <p class="sub r" style="--d:2">Start with attendance and leave, then switch on more modules as your team grows.</p></div>
+      <div class="mods" id="mods"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow r">Rollout</p><h2 class="h2 r" style="--d:1">Live in weeks, <span class="soft">not months.</span></h2></div>
+      <div class="services" id="steps"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow r">Plans</p><h2 class="h2 r" style="--d:1">Pay for what fits. <span class="soft">Quoted after a free walkthrough.</span></h2></div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head center"><p class="eyebrow r">Questions</p><h2 class="h2 r" style="--d:1">HR Suite FAQ.</h2></div>
+      <div class="faq g r" id="hrfaq"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap"><div class="cta-band g r">
+      <div><p class="eyebrow">Ready when you are</p><h2 class="h2">Let's set up your HR system.</h2><p class="sub">Tell us your team size and how you track attendance today. We'll show you the system with your own policies in a free walkthrough.</p></div>
+      <div class="ctas" style="margin:0"><a class="btn btn-primary" href="contact.html?service=HR%20%26%20Attendance%20Systems">Book a walkthrough</a><a class="btn btn-ghost" href="https://wa.me/94779730549?text=Hi%20Eroxii%2C%20I%27m%20interested%20in%20the%20HR%20Suite." target="_blank" rel="noopener">WhatsApp us</a></div>
+    </div></div>
+  </section>
+</main>
+<script>
+/* ---------- Static content ---------- */
+const MODS=[
+ ["clock","--green","Attendance & time",["Phone clock-in with location or QR","Shifts, late marks & overtime","Timesheets per project"]],
+ ["flag","--indigo","Leave management",["Requests & one-tap approvals","Live balances per employee","Your own leave policies"]],
+ ["check","--green","Onboarding",["Invite new hires to their portal","Digital policy sign-off","Checklists for day one"]],
+ ["box","--orange","Employee records",["One profile per employee","Contracts & documents stored safely","Letters generated from templates"]],
+ ["target","--pink","Performance reviews",["KPI-based goals","Manager & self reviews","Review history over time"]],
+ ["receipt","--teal","Payroll-ready reports",["Hours, overtime & leave per month","Export to Excel or your payroll","EPF/ETF-ready totals on request"]],
+ ["list","--blue","Tasks & reminders",["Personal & team to-do boards","Checklists with progress","Reminders & manager nudges"]],
+ ["spark","--purple","AI-assisted HR",["Draft letters & policies","Answer staff leave questions","Summaries of review notes"]],
+ ["shield","--red","Roles & security",["Admin, manager & staff roles","2FA and audit trail","Daily backups"]]
+];
+$("#mods").innerHTML=MODS.map((m,i)=>`<article class="mod g r" style="--d:${i%4};--c:var(${m[1]})"><span class="ic" style="--c:var(${m[1]})">${ico(m[0])}</span><h3>${m[2]}</h3><ul>${m[3].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+$("#steps").innerHTML=[["chat","--blue","Walkthrough","We learn how you run attendance, leave and reviews today, and agree what to switch on."],
+ ["wrench","--purple","Set up","Your departments, shifts, leave rules and roles are configured, with your logo."],
+ ["user","--green","Import & train","We import your staff list and train managers and employees in a short session."],
+ ["chart","--orange","Go live & support","Your team starts clocking in. We monitor the first month and stay on for support."]]
+ .map((s,i)=>`<article class="svc g r" style="--d:${i%3};min-height:200px"><span class="ic" style="--c:var(${s[1]})">${ico(s[0])}</span><h3>${String(i+1).padStart(2,"0")} · ${s[2]}</h3><p>${s[3]}</p></article>`).join("");
+const PLANS=[
+ {n:"Starter",p:"Monthly, per active employee",f:["Attendance & mobile clock-in","Leave management","Staff tasks & reminders","Team dashboard","Monthly reports","Email & WhatsApp support"]},
+ {n:"Business",p:"Monthly, per active employee",pop:1,f:["Everything in Starter","Onboarding & e-signatures","Employee records & documents","Performance reviews","Payroll-ready exports"]},
+ {n:"Custom build",p:"One-time project + optional care plan",f:["Built around your exact workflows","Your branding and domain","Integrations with your systems","Hosted by you or by us","Source code handover"]}];
+$("#plans").innerHTML=PLANS.map((p,i)=>`<article class="plan g r${p.pop?" pop":""}" style="--d:${i}">${p.pop?'<span class="tag">Most teams start here</span>':""}<h3>${p.n}</h3><p class="pr">${p.p}</p>
+  <ul>${p.f.map(x=>`<li>${ico("check")}${x}</li>`).join("")}</ul><a class="btn ${p.pop?"btn-primary":"btn-ghost"}" href="contact.html?service=HR%20%26%20Attendance%20Systems">Get a quote</a></article>`).join("");
+const HRFAQ=[
+ ["Do my staff need to install an app?","No. It works in the phone's browser and can be added to the home screen like an app. A native Android/iOS app is available on a custom build."],
+ ["How do you stop people clocking in from home?","You choose the rule. Phone clock-in can be limited to your office area (location), to a QR code at reception, or allowed remotely with a note. Managers see the method on every entry."],
+ ["Can it follow our leave policy?","Yes. Leave types, yearly balances, carry-forward, half days and approval steps are set to match your company's policy."],
+ ["Does it calculate salaries?","It prepares everything payroll needs: hours, overtime, late marks and leave per employee for the month, exported to Excel or your payroll software. Full payroll can be added on a custom build."],
+ ["Where is our employee data kept?","Only in your account, with role-based access, two-factor login, an audit trail and daily backups. We handle employee data in line with Sri Lanka's Personal Data Protection Act, No. 9 of 2022, and you can export or delete it at any time."],
+ ["Can staff get reminders for their tasks?","Yes. Everyone gets their own task board with checklists and due dates. Staff can set reminders for themselves, and managers can assign tasks and send a nudge when something is due. Reminders arrive in the app, and by email or WhatsApp on request."],
+ ["How long does setup take?","Most teams are live in 2 to 6 weeks, depending on how many modules you switch on and how many employees we import."]];
+$("#hrfaq").innerHTML=HRFAQ.map(([q,a])=>`<details><summary>${q}${ico("plus")}</summary><div class="ans"><div><p>${a}</p></div></div></details>`).join("");
+document.head.insertAdjacentHTML("beforeend",`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":HRFAQ.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))})}<\/script>`);
+
+/* ---------- Demo state (localStorage, per viewer) ---------- */
+const KEY="eroxii-hr-demo",SHIFT_START=9*60;
+const today=()=>new Date().toISOString().slice(0,10);
+const fresh=()=>({day:today(),punches:[],method:"Office geofence",bal:{Annual:14,Sick:7,Casual:7},reqs:[
+  {id:1,who:"Priya (sample)",type:"Annual",from:"2026-12-22",to:"2026-12-24",days:3,reason:"Year-end trip",status:"pending"},
+  {id:2,who:"Dinesh (sample)",type:"Sick",from:today(),to:today(),days:1,reason:"Fever",status:"approved"}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(S.day!==today()){S.day=today();S.punches=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mins=d=>d.getHours()*60+d.getMinutes();
+const fmtT=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+const workedMs=()=>{let ms=0;for(let i=0;i<S.punches.length;i+=2){const a=S.punches[i].t,b=S.punches[i+1]?S.punches[i+1].t:Date.now();ms+=b-a}return ms};
+const hm=ms=>{const m=Math.floor(ms/60000);return `${Math.floor(m/60)}h ${String(m%60).padStart(2,"0")}m`};
+const isIn=()=>S.punches.length%2===1;
+
+/* tabs */
+const tabs=$$(".app-tab"),panes=$$(".pane");
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-selected",x===t));panes.forEach(p=>p.classList.toggle("on",p.dataset.p===t.dataset.p));render()});
+
+/* My day */
+$$(".mopt").forEach(b=>b.onclick=()=>{$$(".mopt").forEach(x=>x.setAttribute("aria-pressed",x===b));S.method=b.dataset.m;save()});
+$$(".mopt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.method));
+$("#punch").onclick=()=>{const now=Date.now(),inNow=!isIn();S.punches.push({t:now,type:inNow?"in":"out",m:S.method});save();
+  toast(inNow?(mins(new Date(now))>SHIFT_START+10?"Clocked in · marked late":"Clocked in, have a great day"):"Clocked out · "+hm(workedMs()));render()};
+function renderDay(){const n=new Date(),h=n.getHours();
+  $("#now").textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  $("#date").textContent=n.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
+  $("#greet").textContent=h<12?"morning":h<17?"afternoon":"evening";
+  const st=$("#state");st.classList.toggle("in",isIn());st.querySelector("span").textContent=isIn()?`Clocked in since ${fmtT(S.punches[S.punches.length-1].t)}`:S.punches.length?"Clocked out":"Not clocked in";
+  $("#worked").textContent="Worked today: "+hm(workedMs());
+  const p=$("#punch");p.textContent=isIn()?"Clock out":"Clock in";p.classList.toggle("out",isIn());
+  $("#log").innerHTML=S.punches.length?S.punches.slice().reverse().map(x=>`<li><b>${x.type==="in"?"Clocked in":"Clocked out"}</b><span>${fmtT(x.t)} · ${x.m}</span></li>`).join(""):'<p class="empty">No entries yet today. Tap "Clock in" to try it.</p>'}
+
+/* Team (sample staff; times derived from today so the board looks live) */
+const STAFF=[["Priya","Design","#bf5af2",8.9],["Dinesh","Sales","#ff9f0a",null,"leave"],["Kasun","Development","#0a84ff",8.8],["Ayesha","Accounts","#30b0c7",9.35],["Nuwan","Operations","#34c759",8.95],
+ ["Fathima","HR","#ff375f",9.0],["Ruwan","Development","#5e5ce6",9.6],["Tharushi","Marketing","#ff9f0a",null,"out"],["Malik","Support","#64d2ff",8.7],["Sanduni","Design","#30d158",9.1]];
+let tf="all";
+$("#tfilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tf=b.dataset.f;$$("#tfilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTeam()});
+function teamRows(){const nowH=mins(new Date())/60;const rows=STAFF.map(([n,d,c,t,force])=>{
+   if(force==="leave")return {n:n+" (sample)",d,c,st:"leave",in:"—",hrs:"—"};
+   if(force==="out"||t==null||nowH<t)return {n:n+" (sample)",d,c,st:"out",in:"—",hrs:"—"};
+   const late=t>9.17;const worked=Math.max(0,Math.min(nowH,17.5)-t);
+   return {n:n+" (sample)",d,c,st:late?"late":"in",in:`${String(Math.floor(t)).padStart(2,"0")}:${String(Math.round(t%1*60)).padStart(2,"0")}`,hrs:hm(worked*3600000)}});
+  if(S.punches.length){const first=new Date(S.punches[0].t);rows.unshift({n:"Alex (you)",d:"Marketing",c:"#0071e3",st:isIn()?(mins(first)>SHIFT_START+10?"late":"in"):"out",in:fmtT(first),hrs:hm(workedMs())})}
+  return rows}
+function renderTeam(){const rows=teamRows(),c=k=>rows.filter(r=>r.st===k).length;
+  $("#teamDate").textContent=new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})+" · "+rows.length+" employees";
+  $("#teamKpis").innerHTML=[["Present",c("in")+c("late")],["Late",c("late")],["On leave",c("leave")],["Not in",c("out")]].map(k=>`<div class="kpi2"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  const L={in:"In",late:"Late",leave:"On leave",out:"Not in"};
+  $("#teamRows").innerHTML=rows.filter(r=>tf==="all"||r.st===tf).map(r=>`<div class="tr2"><div class="who"><span class="av2" style="background:${r.c}">${r.n[0]}</span><div style="min-width:0"><b>${esc(r.n)}</b></div></div><span>${r.d}</span><span class="tnum">${r.in}</span><span class="tnum">${r.hrs}</span><span class="st ${r.st}">${L[r.st]}</span></div>`).join("")||'<p class="empty" style="padding:14px 16px">Nobody in this group right now.</p>'}
+
+/* Leave */
+const MAXB={Annual:14,Sick:7,Casual:7},COL={Annual:"var(--blue)",Sick:"var(--red)",Casual:"var(--purple)"};
+function ring(k){const v=S.bal[k],p=v/MAXB[k],R=26,C=2*Math.PI*R;return `<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="${COL[k]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${v}</text></svg><b>${k}</b><span>of ${MAXB[k]} days left</span></div>`}
+const days=(a,b)=>Math.max(1,Math.round((new Date(b)-new Date(a))/864e5)+1);
+$("#lf").value=$("#lto").value=today();
+$("#lform").addEventListener("submit",e=>{e.preventDefault();const f=$("#lf").value,t=$("#lto").value,type=$("#lt").value;
+  if(!f||!t||t<f){toast("Check the dates");return}
+  const d=days(f,t);if(d>S.bal[type]){toast(`Only ${S.bal[type]} ${type.toLowerCase()} days left`);return}
+  S.reqs.unshift({id:Date.now(),who:"Alex (you)",type,from:f,to:t,days:d,reason:$("#lr").value.trim(),status:"pending"});$("#lr").value="";save();toast("Request sent to your manager");renderLeave()});
+$("#reqs").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const r=S.reqs.find(x=>x.id==b.dataset.id);
+  r.status=b.dataset.act;if(r.status==="approved"&&r.who.includes("you"))S.bal[r.type]-=r.days;save();toast(r.status==="approved"?"Approved, balance updated":"Request declined");renderLeave()});
+function renderLeave(){$("#bal").innerHTML=Object.keys(MAXB).map(ring).join("");
+  const fd=s=>new Date(s).toLocaleDateString([],{day:"numeric",month:"short"});
+  $("#reqs").innerHTML=S.reqs.map(r=>`<div class="req"><span class="av2" style="background:${COL[r.type]}">${r.who[0]}</span><div class="t"><b>${esc(r.who)}</b><small>${r.type} · ${fd(r.from)}${r.from!==r.to?" – "+fd(r.to):""} · ${r.days} day${r.days>1?"s":""}${r.reason?" · "+esc(r.reason):""}</small></div>
+   ${r.status==="pending"?`<div class="acts"><button class="mini-btn no" data-act="declined" data-id="${r.id}" type="button">Decline</button><button class="mini-btn ok" data-act="approved" data-id="${r.id}" type="button">Approve</button></div>`:`<span class="st ${r.status==="approved"?"in":"out"}">${r.status==="approved"?"Approved":"Declined"}</span>`}</div>`).join("")}
+
+/* Reports */
+const WEEK=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],SAMPLE=[8.4,8.1,8.6,7.9,8.3,4,0];
+function weekHours(){const d=(new Date().getDay()+6)%7;return WEEK.map((w,i)=>i<d?SAMPLE[i]:i===d?+(workedMs()/36e5).toFixed(2):0)}
+function renderReports(){const h=weekHours(),d=(new Date().getDay()+6)%7,tot=h.reduce((a,b)=>a+b,0),ot=h.reduce((a,b)=>a+Math.max(0,b-8),0);
+  $("#repKpis").innerHTML=[["Hours this week",tot.toFixed(1)],["Overtime",ot.toFixed(1)+"h"],["Days present",h.filter(x=>x>0).length],["Late marks",S.punches[0]&&mins(new Date(S.punches[0].t))>SHIFT_START+10?1:0]].map(k=>`<div class="kpi2"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  $("#bars").innerHTML=h.map((v,i)=>`<div class="bar${i===d?" today":""}"><b>${v?v.toFixed(1):"–"}</b><i style="height:${Math.max(4,Math.round(v/10*140))}px"></i>${WEEK[i]}</div>`).join("")}
+$("#csv").onclick=()=>{const h=weekHours(),rows=[["Day","Hours","Overtime"],...WEEK.map((w,i)=>[w,h[i].toFixed(2),Math.max(0,h[i]-8).toFixed(2)])];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="attendance-week-demo.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+/* Tasks & reminders */
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const at9=(day)=>{const d=new Date(day+"T09:00");return d.getTime()};
+const PEOPLE=[["Alex (you)","#0071e3"],["Priya (sample)","#bf5af2"],["Kasun (sample)","#0a84ff"],["Ayesha (sample)","#30b0c7"],["Everyone","#ff9f0a"]];
+const pcol=n=>(PEOPLE.find(p=>p[0]===n)||["","#8e8e93"])[1];
+const seedTasks=()=>[
+ {id:1,t:"Submit this month's timesheet",who:"Alex (you)",due:today(),tag:"Admin",st:"todo",remind:Date.now()+90000,ck:[]},
+ {id:2,t:"Finish your onboarding checklist",who:"Alex (you)",due:addDays(2),tag:"Onboarding",st:"doing",remind:null,ck:[["Read & sign code of conduct",1],["Set up email & 2FA",1],["Add bank details for payroll",0],["Meet your team buddy",0]]},
+ {id:3,t:"Prepare client campaign report",who:"Priya (sample)",due:addDays(-1),tag:"Client",st:"doing",remind:null,ck:[["Pull ad results",1],["Write summary",0]]},
+ {id:4,t:"Complete fire safety training",who:"Everyone",due:addDays(5),tag:"Training",st:"todo",remind:at9(addDays(4)),ck:[]},
+ {id:5,t:"Update the leave policy document",who:"Ayesha (sample)",due:addDays(-3),tag:"Admin",st:"done",remind:null,ck:[]}];
+if(!S.tasks)S.tasks=seedTasks();
+$("#ta").innerHTML=PEOPLE.map(p=>`<option>${p[0]}</option>`).join("");$("#td").value=addDays(1);
+const COLS=[["todo","To do","var(--faint)"],["doing","In progress","var(--blue)"],["done","Done","var(--green)"]];
+const dueChip=t=>{if(!t.due)return"";const d=t.due<today()?"over":t.due===today()?"today":"";const lbl=d==="over"?"Overdue · ":d==="today"?"Due today":"";
+  return `<span class="chip2 ${t.st!=="done"?d:""}">${ico("clock")}${d==="today"&&t.st!=="done"?lbl:(t.st!=="done"&&d==="over"?lbl:"")+new Date(t.due).toLocaleDateString([],{day:"numeric",month:"short"})}</span>`};
+const remChip=t=>t.remind&&!t.reminded&&t.st!=="done"?`<span class="chip2 bell">${ico("bell")}${new Date(t.remind).toDateString()===new Date().toDateString()?fmtT(t.remind):new Date(t.remind).toLocaleDateString([],{day:"numeric",month:"short"})}</span>`:"";
+function renderTasks(){const T=S.tasks,mine=T.filter(t=>t.st!=="done");
+  $("#tkKpis").innerHTML=[["Due today",mine.filter(t=>t.due===today()).length],["Overdue",mine.filter(t=>t.due&&t.due<today()).length],["Reminders set",mine.filter(t=>t.remind&&!t.reminded).length],["Done",T.filter(t=>t.st==="done").length]].map(k=>`<div class="kpi2"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+  $("#board").innerHTML=COLS.map(([k,n,c],ci)=>{const list=T.filter(t=>t.st===k);return `<div class="col" data-col="${k}" style="--c:${c}"><h5><i></i>${n}<span>${list.length}</span></h5>
+   ${list.map(t=>{const done=t.ck.filter(x=>x[1]).length,mineT=t.who==="Alex (you)";return `<div class="tcard${k==="done"?" done":""}" draggable="true" data-id="${t.id}">
+     <div class="ttl">${esc(t.t)}</div>
+     <div class="tmeta"><span class="chip2">${esc(t.tag)}</span>${dueChip(t)}${remChip(t)}<span class="tav" style="background:${pcol(t.who)}" title="${esc(t.who)}">${esc(t.who[0])}</span></div>
+     ${t.ck.length?`<div class="tprog"><b style="width:${done/t.ck.length*100}%"></b></div><ul class="tck">${t.ck.map((x,j)=>`<li><label><input type="checkbox" data-ck="${t.id}:${j}" ${x[1]?"checked":""}><span>${esc(x[0])}</span></label></li>`).join("")}</ul>`:""}
+     <div class="tacts">${ci>0?`<button class="tbtn" data-mv="-1" title="Move back" type="button" aria-label="Move back">${ico("chev-l")}</button>`:""}${ci<2?`<button class="tbtn" data-mv="1" title="Move forward" type="button" aria-label="Move forward">${ico("chev-r")}</button>`:""}
+      ${k!=="done"?(mineT?`<button class="tbtn" data-rm="1" type="button">${ico("bell")}Remind me</button>`:`<button class="tbtn" data-nudge="1" type="button">${ico("chat")}Nudge</button>`):""}
+      <button class="tbtn del" data-del="1" type="button" aria-label="Delete task">${ico("x")}</button></div></div>`}).join("")||'<p class="empty" style="padding:8px 4px">Nothing here.</p>'}</div>`}).join("")}
+const task=el=>S.tasks.find(t=>t.id==el.closest(".tcard").dataset.id);
+$("#board").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=task(b);
+  if(b.dataset.mv){const i=COLS.findIndex(c=>c[0]===t.st)+ +b.dataset.mv;t.st=COLS[i][0];if(t.st==="done")toast("Nice work, task done")}
+  else if(b.dataset.rm){t.remind=Date.now()+60000;t.reminded=false;toast("I'll remind you in 1 minute")}
+  else if(b.dataset.nudge){toast(`Reminder sent to ${t.who}`)}
+  else if(b.dataset.del){S.tasks=S.tasks.filter(x=>x!==t);toast("Task deleted")}
+  save();renderTasks()});
+$("#board").addEventListener("change",e=>{const c=e.target.dataset.ck;if(!c)return;const [id,j]=c.split(":"),t=S.tasks.find(x=>x.id==id);t.ck[j][1]=e.target.checked?1:0;
+  if(t.ck.every(x=>x[1])&&t.st!=="done"){t.st="done";toast("Checklist complete, moved to Done")}save();renderTasks()});
+// drag & drop between columns (desktop)
+let dragId=null;
+$("#board").addEventListener("dragstart",e=>{const c=e.target.closest(".tcard");if(!c)return;dragId=c.dataset.id;c.classList.add("dragging");e.dataTransfer.effectAllowed="move"});
+$("#board").addEventListener("dragend",e=>{$$(".col").forEach(c=>c.classList.remove("drop"));dragId=null});
+$("#board").addEventListener("dragover",e=>{const c=e.target.closest(".col");if(!c||!dragId)return;e.preventDefault();$$(".col").forEach(x=>x.classList.toggle("drop",x===c))});
+$("#board").addEventListener("drop",e=>{const c=e.target.closest(".col");if(!c||!dragId)return;e.preventDefault();const t=S.tasks.find(x=>x.id==dragId);t.st=c.dataset.col;save();renderTasks()});
+$("#tform").addEventListener("submit",e=>{e.preventDefault();const title=$("#tt").value.trim();if(!title){toast("Give the task a name");return}
+  const due=$("#td").value,r=$("#trm").value;
+  const remind=r==="1m"?Date.now()+60000:r==="due"&&due?at9(due):r==="before"&&due?at9(due)-864e5:null;
+  S.tasks.unshift({id:Date.now(),t:title,who:$("#ta").value,due,tag:$("#tg").value,st:"todo",remind,ck:$("#tc").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,8).map(x=>[x,0])});
+  save();e.target.reset();$("#td").value=addDays(1);$("#newtask").open=false;toast(remind?"Task added with a reminder":"Task added");renderTasks()});
+function checkReminders(){const now=Date.now();let hit=false;S.tasks.forEach(t=>{if(t.remind&&!t.reminded&&t.st!=="done"&&t.remind<=now){t.reminded=true;hit=true;toast("Reminder: "+t.t)}});if(hit){save();renderTasks()}}
+
+/* People: directory, profile, documents */
+const ROLE={Design:"Graphic Designer",Sales:"Sales Executive",Development:"Web Developer",Accounts:"Accountant",Operations:"Operations Lead",HR:"HR Manager",Marketing:"Content Writer",Support:"Support Agent"};
+const EMP=[{n:"Alex (you)",d:"Marketing",r:"Marketing Executive",c:"#0071e3",j:"Nov 2026",t:"Full-time"},
+ ...STAFF.map(([n,d,c],i)=>({n:n+" (sample)",d,r:ROLE[d],c,j:["Jan 2023","Mar 2024","Jun 2022","Aug 2025","Feb 2021","May 2020","Oct 2024","Jul 2025","Sep 2023","Dec 2024"][i],t:i===7?"Contract":"Full-time"}))];
+const BASE_DOCS=["Employment contract","Offer letter","Bank details form","Code of conduct (signed)"];
+const plain=n=>n.replace(/ \((you|sample)\)$/,"");
+const seedMore=()=>({docs:{},psel:"Alex (you)",jsel:1,
+  joiners:[{id:1,n:"Alex (you)",role:"Marketing Executive",start:addDays(-1),steps:[1,1,0,0,0,0],sig:null},{id:2,n:"Sachini (sample)",role:"Designer",start:addDays(6),steps:[1,0,0,0,0,0],sig:null}],
+  rv:{mode:"self",self:[4,4,5,3,0],mgr:[0,0,0,0,0],c:{self:"",mgr:""},done:{self:false,mgr:false}}});
+if(!S.joiners)Object.assign(S,seedMore());
+function renderPeople(){const q=($("#psearch").value||"").toLowerCase();
+  $("#plist").innerHTML=EMP.filter(e=>(e.n+" "+e.d+" "+e.r).toLowerCase().includes(q)).map(e=>`<button class="prow" type="button" data-n="${esc(e.n)}" aria-pressed="${e.n===S.psel}"><span class="av2" style="background:${e.c}">${e.n[0]}</span><div class="t"><b>${esc(e.n)}</b><small>${e.r} · ${e.d}</small></div></button>`).join("")||'<p class="empty">No one matches.</p>';
+  const e=EMP.find(x=>x.n===S.psel)||EMP[0],up=S.docs[e.n]||[];
+  $("#pprof").innerHTML=`<div class="phead"><span class="av2" style="background:${e.c}">${e.n[0]}</span><div><b>${esc(e.n)}</b><span>${e.r}</span></div></div>
+   <div class="pfacts"><div><b>Department</b><span>${e.d}</span></div><div><b>Type</b><span>${e.t}</span></div><div><b>Joined</b><span>${e.j}</span></div><div><b>Reports to</b><span>${e.d==="HR"?"Founder":"Fathima (sample)"}</span></div>
+    <div><b>Annual leave left</b><span>${e.n.includes("you")?S.bal.Annual:[11,6,9,14,3,8,12,10,5,7][EMP.indexOf(e)-1]} days</span></div><div><b>This month</b><span>${e.n.includes("you")?"Joined recently":"98% on time"}</span></div></div>
+   <h4 style="font-size:13px">Documents</h4><ul class="docs">${[...BASE_DOCS.map(x=>({name:x,sys:1})),...up].map(dc=>`<li>${ico("box")}<span>${esc(dc.name)}</span><small>${dc.sys?"PDF":"Uploaded "+new Date(dc.at).toLocaleDateString([],{day:"numeric",month:"short"})}</small><button class="tbtn" type="button" data-view="${esc(dc.name)}">View</button></li>`).join("")}</ul>
+   <label class="upl">${ico("plus")}Upload a document<input type="file" id="pfile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"></label>`}
+$("#psearch").addEventListener("input",renderPeople);
+$("#plist").addEventListener("click",e=>{const b=e.target.closest(".prow");if(!b)return;S.psel=b.dataset.n;save();renderPeople();if(matchMedia("(max-width:860px)").matches)$("#pprof").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#pprof").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)toast(`${b.dataset.view} opens in a secure viewer`)});
+$("#pprof").addEventListener("change",e=>{if(e.target.id!=="pfile")return;const f=e.target.files[0];if(!f)return;
+  if(f.size>10*1024*1024){toast("Files up to 10 MB");return}
+  (S.docs[S.psel]=S.docs[S.psel]||[]).push({name:f.name.slice(0,60),at:Date.now()});save();toast(`Uploaded ${f.name} (demo: only the file name is kept)`);renderPeople()});
+
+/* Onboarding */
+const STEPS=[["Portal invite sent","Login details by email & WhatsApp"],["Accept offer letter","Digital acceptance"],["Read & sign policies","Code of conduct & IT policy, e-signed"],["Submit documents","Bank details & emergency contact"],["Accounts set up","Email, HR app & 2FA"],["Day-one welcome","Meet the manager & a team buddy"]];
+const pct=j=>Math.round(j.steps.filter(Boolean).length/STEPS.length*100);
+const ringSvg=(p,c="var(--green)")=>{const R=24,C=2*Math.PI*R;return `<svg class="obring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="${R}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="28" cy="28" r="${R}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${p}%</text></svg>`};
+function renderOnboard(){
+  $("#jlist").innerHTML=S.joiners.map(j=>`<button class="prow" type="button" data-j="${j.id}" aria-pressed="${j.id===S.jsel}"><span class="av2" style="background:${j.n.includes("you")?"#0071e3":"#bf5af2"}">${esc(j.n[0])}</span><div class="t"><b>${esc(j.n)}</b><small>${esc(j.role||"New hire")} · starts ${new Date(j.start).toLocaleDateString([],{day:"numeric",month:"short"})}</small></div><b style="font-size:13px;color:var(--green)">${pct(j)}%</b></button>`).join("");
+  const j=S.joiners.find(x=>x.id===S.jsel)||S.joiners[0],next=j.steps.indexOf(0);
+  $("#jsteps").innerHTML=`<div class="obhead">${ringSvg(pct(j))}<div><b style="font-size:17px">${esc(j.n)}</b><div style="font-size:13px;color:var(--muted)">${next<0?"Onboarding complete":"Next: "+STEPS[next][0]}</div></div></div>`+
+   STEPS.map(([t,s],i)=>{const done=j.steps[i],cur=i===next;return `<div class="jstep${done?" done":""}"><span class="n">${done?ico("check"):i+1}</span><div class="t"><b>${t}</b><small>${i===2&&j.sig?`Signed by <span class="sigdone">${esc(j.sig.name)}</span> · ${new Date(j.sig.at).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:s}</small>
+     ${cur&&i===2?`<div class="sign"><div class="pol"><b>Code of conduct (summary).</b> Treat colleagues and clients with respect. Keep client data confidential and use 2FA on work accounts. Report security issues straight away. Follow the leave and attendance policy.</div>
+       <input type="text" id="signName" placeholder="Type your full name to sign" maxlength="40" aria-label="Signature"><label><input type="checkbox" id="signOk"> I have read and agree to these policies</label><button class="btn btn-primary btn-sm" type="button" data-sign="1" style="justify-self:start">Sign policies</button></div>`:""}</div>
+     ${cur&&i!==2?`<button class="mini-btn ok" type="button" data-step="${i}">Mark done</button>`:!done&&!cur?'<small style="color:var(--faint)">Waiting</small>':""}</div>`}).join("")}
+$("#jlist").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b)return;S.jsel=+b.dataset.j;save();renderOnboard()});
+$("#jsteps").addEventListener("click",e=>{const j=S.joiners.find(x=>x.id===S.jsel);
+  const st=e.target.closest("[data-step]");if(st){j.steps[+st.dataset.step]=1}
+  else if(e.target.closest("[data-sign]")){const nm=$("#signName").value.trim();if(nm.length<3){toast("Type your full name to sign");return}if(!$("#signOk").checked){toast("Tick the box to agree");return}j.sig={name:nm,at:Date.now()};j.steps[2]=1;toast("Policies signed")}
+  else return;
+  if(j.steps.every(Boolean))toast(`${plain(j.n)}'s onboarding is complete`);save();renderOnboard()});
+$("#jd").value=addDays(7);
+$("#jform").addEventListener("submit",e=>{e.preventDefault();const n=$("#jn").value.trim();if(!n){toast("Add the new hire's name");return}
+  const j={id:Date.now(),n,role:$("#jr").value.trim(),start:$("#jd").value||addDays(7),steps:[1,0,0,0,0,0],sig:null};S.joiners.push(j);S.jsel=j.id;save();e.target.reset();$("#jd").value=addDays(7);toast(`Portal invite sent to ${n}`);renderOnboard()});
+
+/* Performance reviews */
+const KPIS=[["Quality of work",30],["Meeting deadlines",20],["Teamwork",20],["Client communication",15],["Initiative",15]];
+const scoreOf=a=>a.some(x=>!x)?null:Math.round(KPIS.reduce((s,[_,w],i)=>s+w*a[i]/5,0));
+const grade=p=>p>=85?"Outstanding":p>=70?"Exceeds expectations":p>=55?"Meets expectations":"Needs support";
+function renderReviews(){const R=S.rv,m=R.mode,a=R[m],other=R[m==="self"?"mgr":"self"];
+  $$("#rvMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  $("#rvSub").textContent=`Quarterly review · Alex · ${m==="self"?"your self review":"manager's review"}${R.done[m]?" · submitted":""}`;
+  $("#kpis").innerHTML=KPIS.map(([k,w],i)=>`<div class="kpirow"><div class="top">${k}<span>Weight ${w}%</span></div><div class="stars">${[1,2,3,4,5].map(v=>`<button type="button" class="${a[i]>=v?"on":""}" data-k="${i}" data-v="${v}" aria-label="${k}: ${v} of 5" ${R.done[m]?"disabled":""}>${v}</button>`).join("")}</div></div>`).join("");
+  const sc=scoreOf(a),os=scoreOf(other);
+  $("#score").innerHTML=`<div><div class="big">${sc==null?"–":sc+"%"}</div><small>${sc==null?"Rate every KPI to see the score":grade(sc)}</small></div><span class="grade">${m==="self"?"Manager":"Self"}: ${os==null?"pending":os+"%"}</span>`;
+  $("#rvc").value=R.c[m];$("#rvc").disabled=R.done[m];$("#rvSubmit").textContent=R.done[m]?"Submitted ✓":"Submit review";$("#rvSubmit").disabled=R.done[m];
+  const H=[["Q1",72],["Q2",76],["Q3",81],["Now",sc||0]];$("#hist").innerHTML=H.map(([q,v])=>`<div><i style="height:${Math.max(4,v*.6)}px"></i>${q}</div>`).join("")}
+$("#rvMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.rv.mode=b.dataset.m;save();renderReviews()});
+$("#kpis").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;S.rv[S.rv.mode][+b.dataset.k]=+b.dataset.v;save();renderReviews()});
+$("#rvc").addEventListener("input",e=>{S.rv.c[S.rv.mode]=e.target.value.slice(0,600);save()});
+$("#rvSubmit").onclick=()=>{const m=S.rv.mode;if(scoreOf(S.rv[m])==null){toast("Rate every KPI first");return}S.rv.done[m]=true;save();toast(m==="self"?"Self review sent to your manager":"Manager review shared with Alex");renderReviews()};
+
+/* HR assistant (template-based in the demo) */
+$("#lemp").innerHTML=EMP.map(e=>`<option>${e.n}</option>`).join("");
+const CO="Your Company (Pvt) Ltd";
+const LET={
+ confirm:e=>`${new Date().toLocaleDateString([],{day:"numeric",month:"long",year:"numeric"})}\n\nTo whom it may concern,\n\nEMPLOYMENT CONFIRMATION\n\nThis is to confirm that ${plain(e.n)} is employed at ${CO} as a ${e.r} in the ${e.d} department, on a ${e.t.toLowerCase()} basis, since ${e.j}.\n\nThis letter is issued at the employee's request.\n\nYours faithfully,\n\nHR Department\n${CO}`,
+ salary:e=>`${new Date().toLocaleDateString([],{day:"numeric",month:"long",year:"numeric"})}\n\nTo whom it may concern,\n\nSALARY CERTIFICATE\n\nWe certify that ${plain(e.n)}, ${e.r} (${e.d}), has been employed with ${CO} since ${e.j} and currently earns a gross monthly salary of LKR [amount].\n\nThis certificate is issued for the purpose of [purpose].\n\nYours faithfully,\n\nHR Department\n${CO}`,
+ leave:e=>{const r=S.reqs.find(x=>x.who===e.n&&x.status==="approved");const fd=s=>new Date(s).toLocaleDateString([],{day:"numeric",month:"long"});
+   return `Dear ${plain(e.n)},\n\nLEAVE APPROVAL\n\nYour ${r?r.type.toLowerCase():"annual"} leave request ${r?`from ${fd(r.from)} to ${fd(r.to)} (${r.days} day${r.days>1?"s":""})`:"for [dates]"} has been approved.\n\nPlease hand over any urgent work to your team before you leave. Enjoy your time off.\n\nKind regards,\n\nHR Department\n${CO}`},
+ experience:e=>`${new Date().toLocaleDateString([],{day:"numeric",month:"long",year:"numeric"})}\n\nTo whom it may concern,\n\nEXPERIENCE LETTER\n\n${plain(e.n)} has worked with ${CO} as a ${e.r} in our ${e.d} team since ${e.j}. During this time ${plain(e.n)} has shown strong commitment, reliability and teamwork.\n\nWe wish ${plain(e.n)} every success in the future.\n\nYours faithfully,\n\nHR Department\n${CO}`,
+ welcome:e=>`Dear ${plain(e.n)},\n\nWelcome to ${CO}!\n\nWe're excited to have you join the ${e.d} team as our new ${e.r}. Your HR app login has been sent to your email. Please complete your onboarding checklist before your first day.\n\nOn day one you'll meet your manager and your team buddy, who will help you settle in.\n\nSee you soon,\n\nHR Department\n${CO}`};
+let typing;
+$("#lgen").onclick=()=>{const e=EMP.find(x=>x.n===$("#lemp").value),txt=LET[$("#ltype").value](e),box=$("#letter");clearInterval(typing);box.textContent="";$("#lacts").hidden=true;let i=0;
+  typing=setInterval(()=>{i+=6;box.textContent=txt.slice(0,i);box.scrollTop=box.scrollHeight;if(i>=txt.length){clearInterval(typing);$("#lacts").hidden=false}},16)};
+$("#lcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#letter").textContent);toast("Letter copied")}catch(e){toast("Select the text to copy it")}};
+$("#ldl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("#letter").textContent],{type:"text/plain"}));a.download=$("#ltype").value+"-letter-demo.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const QA=[[/leave|holiday left|balance|annual/i,()=>`You have ${S.bal.Annual} annual, ${S.bal.Sick} sick and ${S.bal.Casual} casual days left this year.`],
+ [/pay ?day|salary|paid/i,()=>"Salaries are paid on the 25th of each month. If the 25th is a weekend, you're paid on the Friday before. (Sample policy)"],
+ [/home|wfh|remote/i,()=>"You can work from home up to 2 days a week with your manager's approval. Clock in with \"Work from home\" so it's recorded. (Sample policy)"],
+ [/sick|medical/i,()=>"You get 7 sick days a year. For 2 or more days in a row, please upload a medical note under People → Documents. (Sample policy)"],
+ [/overtime|ot\b/i,()=>"Overtime is counted after 8 hours a day and shows in your monthly report for payroll. It needs manager approval. (Sample policy)"],
+ [/public|poya|holiday/i,()=>"Public and Poya holidays follow the Sri Lankan government calendar and are paid days off. (Sample policy)"]];
+const QCH=["How much leave do I have?","When is payday?","Can I work from home?","Sick leave rules"];
+$("#qchips").innerHTML=QCH.map(q=>`<button type="button">${q}</button>`).join("");
+function askHR(q){q=q.trim();if(!q)return;const hit=QA.find(([re])=>re.test(q)),a=hit?hit[1]():"Good question. I'll send it to the HR team, and you'll get a reply in the app. (Demo)";
+  $("#qa").insertAdjacentHTML("beforeend",`<div class="bub me">${esc(q)}</div><div class="bub them">${esc(a)}</div>`);$("#qa").scrollTop=$("#qa").scrollHeight}
+$("#qchips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)askHR(b.textContent)});
+$("#qform").addEventListener("submit",e=>{e.preventDefault();askHR($("#qin").value);$("#qin").value=""});
+askHR("How much leave do I have?");
+
+$("#reset").onclick=()=>{S=Object.assign(fresh(),seedMore());S.tasks=seedTasks();save();$("#qa").innerHTML="";$("#letter").textContent="";$("#lacts").hidden=true;toast("Demo reset");render()};
+function render(){renderDay();renderTeam();renderLeave();renderTasks();renderPeople();renderOnboard();renderReviews();renderReports()}
+render();
+// Live clock every second; while clocked in, refresh hours each minute without replaying the bar animation
+let tick=0;setInterval(()=>{renderDay();checkReminders();if(isIn()&&++tick%60===0){$("#bars").classList.add("static");renderReports()}},1000);
+watch(document);
+</script>
+</body>
+</html>
