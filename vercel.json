@@ -2,6 +2,15 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/hr", "destination": "/hr-suite", "permanent": true }
+    { "source": "/hr", "destination": "/hr-suite", "permanent": true },
+    { "source": "/project", "has": [{ "type": "query", "key": "p", "value": "(?<slug>[a-z0-9-]+)" }], "destination": "/work/:slug", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/concepts/:page(showcase|studio|template)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/(quote|project|404)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+    ] }
   ]
 }

@@ -249,10 +249,10 @@ HEAD = """<!doctype html>
 """
 
 
-def card(g):
+def card(g, h="h3"):
     return f"""<a class="gcard g r" href="/guides/{g['slug']}" style="--c:var({g['c']})">
   <span class="ic">{ICON(g['i'])}</span><span class="gtag">{e(g['tag'])} · {g['read']} min read</span>
-  <h3>{e(g['h1'])}</h3><p>{e(g['desc'])}</p><span class="gmore">Read the guide {ICON('arrow')}</span></a>"""
+  <{h}>{e(g["h1"])}</{h}><p>{e(g['desc'])}</p><span class="gmore">Read the guide {ICON('arrow')}</span></a>"""
 
 
 def article(g):
@@ -268,7 +268,7 @@ def article(g):
       <p class="eyebrow r" style="--d:1">{e(g['tag'])} guide</p>
       <h1 class="h2 r" style="--d:1;max-width:22ch">{e(g['h1'])}</h1>
       <p class="sub r" style="--d:2">{e(g['lede'])}</p>
-      <div class="byline r" style="--d:3"><img src="/images/founder.jpg" alt="" width="40" height="40"><div><b>{AUTHOR}</b><span>Founder, Eroxii · <time datetime="{g['date']}">Updated {g['date']}</time> · {g['read']} min read</span></div></div>
+      <div class="byline r" style="--d:3"><img src="/images/founder.jpg" alt="Imesh Samintha, founder of Eroxii" width="40" height="40"><div><b>{AUTHOR}</b><span>Founder, Eroxii · <time datetime="{g['date']}">Updated {g['date']}</time> · {g['read']} min read</span></div></div>
     </div>
   </section>
   <section style="padding-top:0">
@@ -305,7 +305,7 @@ def hub():
     </div>
   </section>
   <section style="padding-top:0">
-    <div class="wrap"><div class="guides">{''.join(card(g) for g in GUIDES)}</div></div>
+    <div class="wrap"><div class="guides">{''.join(card(g, "h2") for g in GUIDES)}</div></div>
   </section>
   <section style="padding-top:0">
     <div class="wrap"><div class="cta-band g r">

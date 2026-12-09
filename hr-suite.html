@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HR &amp; Attendance System for Small Businesses | Eroxii HR Suite</title>
-<meta name="description" content="Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka &amp; worldwide.">
+<title>HR &amp; Attendance System for Small Businesses | Eroxii</title>
+<meta name="description" content="Mobile clock-in, leave approvals, staff tasks, onboarding, reviews and payroll-ready reports in one HR system. Try the free live demo, no sign-up.">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,9 +202,9 @@
 .board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
 .col{border-radius:18px;padding:12px;min-height:180px;background:color-mix(in srgb,var(--surface) 40%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
 .col.drop{box-shadow:inset 0 0 0 2px var(--blue)}
-.col h5{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:2px 4px 4px}
-.col h5 i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.col h5 span{margin-left:auto;font-weight:600;color:var(--faint)}
+.col h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:2px 4px 4px}
+.col h4 i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.col h4 span{margin-left:auto;font-weight:600;color:var(--faint)}
 .tcard{background:var(--surface);border-radius:14px;padding:12px;margin-top:8px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.05);cursor:grab;transition:transform .4s var(--spring),opacity .2s}
 .tcard.dragging{opacity:.45}
 .tcard.done .ttl{text-decoration:line-through;color:var(--faint)}
@@ -233,23 +233,27 @@
 </style>
 <!-- seo:start -->
 <link rel="canonical" href="https://www.eroxii.space/hr-suite">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/hr-suite">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/hr-suite">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eroxii">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="en_GB">
-<meta property="og:locale:alternate" content="en_LK">
-<link rel="alternate" hreflang="en" href="https://www.eroxii.space/hr-suite">
-<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/hr-suite">
 <meta property="og:url" content="https://www.eroxii.space/hr-suite">
-<meta property="og:title" content="HR &amp; Attendance System for Small Businesses | Eroxii HR Suite">
-<meta property="og:description" content="Mobile clock-in, leave approvals, onboarding, employee records, performance reviews and payroll-ready reports in one HR system. Try the free live demo. Sri Lanka &amp; worldwide.">
+<meta property="og:title" content="HR &amp; Attendance System for Small Businesses | Eroxii">
+<meta property="og:description" content="Mobile clock-in, leave approvals, staff tasks, onboarding, reviews and payroll-ready reports in one HR system. Try the free live demo, no sign-up.">
 <meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eroxii: websites, ads, HR systems and apps">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HR &amp; Attendance System for Small Businesses | Eroxii">
+<meta name="twitter:description" content="Mobile clock-in, leave approvals, staff tasks, onboarding, reviews and payroll-ready reports in one HR system. Try the free live demo, no sign-up.">
+<meta name="twitter:image" content="https://www.eroxii.space/images/og-image.jpg">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.eroxii.space/"}, {"@type": "ListItem", "position": 2, "name": "HR Suite", "item": "https://www.eroxii.space/hr-suite"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Eroxii HR Suite", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android, iOS", "description": "Mobile clock-in, leave approvals, staff tasks, onboarding, reviews and payroll-ready reports in one HR system. Try the free live demo, no sign-up.", "url": "https://www.eroxii.space/hr-suite", "publisher": {"@id": "https://www.eroxii.space/#business", "@type": "Organization", "name": "Eroxii"}, "featureList": ["Mobile clock-in with location or QR checks", "Leave requests and approvals", "Staff tasks and reminders", "Onboarding with e-signatures", "Employee records and documents", "Performance reviews", "Payroll-ready reports"]}</script>
 <!-- seo:end -->
 </head>
 <body data-page="hr">
@@ -565,7 +569,7 @@ const dueChip=t=>{if(!t.due)return"";const d=t.due<today()?"over":t.due===today(
 const remChip=t=>t.remind&&!t.reminded&&t.st!=="done"?`<span class="chip2 bell">${ico("bell")}${new Date(t.remind).toDateString()===new Date().toDateString()?fmtT(t.remind):new Date(t.remind).toLocaleDateString([],{day:"numeric",month:"short"})}</span>`:"";
 function renderTasks(){const T=S.tasks,mine=T.filter(t=>t.st!=="done");
   $("#tkKpis").innerHTML=[["Due today",mine.filter(t=>t.due===today()).length],["Overdue",mine.filter(t=>t.due&&t.due<today()).length],["Reminders set",mine.filter(t=>t.remind&&!t.reminded).length],["Done",T.filter(t=>t.st==="done").length]].map(k=>`<div class="kpi2"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
-  $("#board").innerHTML=COLS.map(([k,n,c],ci)=>{const list=T.filter(t=>t.st===k);return `<div class="col" data-col="${k}" style="--c:${c}"><h5><i></i>${n}<span>${list.length}</span></h5>
+  $("#board").innerHTML=COLS.map(([k,n,c],ci)=>{const list=T.filter(t=>t.st===k);return `<div class="col" data-col="${k}" style="--c:${c}"><h4><i></i>${n}<span>${list.length}</span></h4>
    ${list.map(t=>{const done=t.ck.filter(x=>x[1]).length,mineT=t.who==="Alex (you)";return `<div class="tcard${k==="done"?" done":""}" draggable="true" data-id="${t.id}">
      <div class="ttl">${esc(t.t)}</div>
      <div class="tmeta"><span class="chip2">${esc(t.tag)}</span>${dueChip(t)}${remChip(t)}<span class="tav" style="background:${pcol(t.who)}" title="${esc(t.who)}">${esc(t.who[0])}</span></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How We Work Remotely With Clients Worldwide | Eroxii</title>
-<meta name="description" content="How Eroxii runs projects for clients in any country and time zone: clear scope, weekly updates over WhatsApp, Zoom or email, a launch checklist and support after launch.">
+<meta name="description" content="How Eroxii runs projects in any time zone: clear scope, weekly updates on WhatsApp, Zoom or email, a launch checklist and support after launch.">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,14 +23,14 @@
 .week{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .day{padding:20px;border-radius:var(--r-md);min-height:200px;display:flex;flex-direction:column;gap:8px}
 .day .dn{font-size:12px;font-weight:700;color:var(--blue-ink);letter-spacing:.08em;text-transform:uppercase}
-.day h4{font-size:17px;letter-spacing:-.02em}
+.day h3{font-size:17px;letter-spacing:-.02em}
 .day p{font-size:14px;color:var(--muted)}
 .day .ic{margin-top:auto}
 .toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .toolcol{padding:22px;border-radius:var(--r-md);display:flex;flex-direction:column}
 .toolcol .th{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.toolcol h4{font-size:16px;letter-spacing:-.015em}
-.toolcol h4 small{display:block;font-size:12px;font-weight:500;color:var(--faint);margin-top:1px}
+.toolcol h3{font-size:16px;letter-spacing:-.015em}
+.toolcol h3 small{display:block;font-size:12px;font-weight:500;color:var(--faint);margin-top:1px}
 .toolcol ul{list-style:none;margin-top:6px}
 .toolcol li{display:flex;align-items:center;gap:10px;padding:9px 2px;font-size:14px;color:var(--ink-2)}
 .toolcol li+li{border-top:1px solid var(--line)}
@@ -45,23 +45,26 @@
 <script src="assets/data.js"></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://www.eroxii.space/how-we-work">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/how-we-work">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/how-we-work">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eroxii">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="en_GB">
-<meta property="og:locale:alternate" content="en_LK">
-<link rel="alternate" hreflang="en" href="https://www.eroxii.space/how-we-work">
-<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/how-we-work">
 <meta property="og:url" content="https://www.eroxii.space/how-we-work">
 <meta property="og:title" content="How We Work Remotely With Clients Worldwide | Eroxii">
-<meta property="og:description" content="How Eroxii runs projects for clients in any country and time zone: clear scope, weekly updates over WhatsApp, Zoom or email, a launch checklist and support after launch.">
+<meta property="og:description" content="How Eroxii runs projects in any time zone: clear scope, weekly updates on WhatsApp, Zoom or email, a launch checklist and support after launch.">
 <meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eroxii: websites, ads, HR systems and apps">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How We Work Remotely With Clients Worldwide | Eroxii">
+<meta name="twitter:description" content="How Eroxii runs projects in any time zone: clear scope, weekly updates on WhatsApp, Zoom or email, a launch checklist and support after launch.">
+<meta name="twitter:image" content="https://www.eroxii.space/images/og-image.jpg">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.eroxii.space/"}, {"@type": "ListItem", "position": 2, "name": "How we work", "item": "https://www.eroxii.space/how-we-work"}]}</script>
 <!-- seo:end -->
 </head>
 <body data-page="how-we-work">
@@ -129,8 +132,8 @@
 </main>
 <script>
 // Real work, not stock photos: reel of rendered portfolio slides
-const reelImgs=["studio/web/tools-01","studio/web/logos-01","showcase/web/web-03","studio/web/fbads-01","showcase/web/pos-01","studio/web/strategy-01","showcase/web/mobile-02","studio/web/flyers-03"].map(s=>`concepts/${s}.jpg`);
-$("#t1").innerHTML=[...reelImgs,...reelImgs].map(s=>`<img src="${s}" alt="" loading="lazy" style="aspect-ratio:16/9">`).join("");
+const reelImgs=[["studio/web/tools-01","Tools Eroxii uses for client projects"],["studio/web/logos-01","Logo design concepts by Eroxii"],["showcase/web/web-03","Website design by Eroxii"],["studio/web/fbads-01","Facebook ad creatives by Eroxii"],["showcase/web/pos-01","POS system design by Eroxii"],["studio/web/strategy-01","Marketing strategy slide by Eroxii"],["showcase/web/mobile-02","Mobile app design by Eroxii"],["studio/web/flyers-03","Flyer designs by Eroxii"]];
+$("#t1").innerHTML=[...reelImgs.map(([s,a])=>`<img src="concepts/${s}.jpg" alt="${a}" loading="lazy" style="aspect-ratio:16/9">`),...reelImgs.map(([s])=>`<img src="concepts/${s}.jpg" alt="" aria-hidden="true" loading="lazy" style="aspect-ratio:16/9">`)].join("");
 
 const G=[["Discover","Call, goals, audit","--blue",0,1],["Plan","Scope, sitemap, timeline","--indigo",.6,1.2],["Design","Look, layouts, content","--purple",1.5,2.2],["Build","Develop, integrate, test","--green",3,3],["Launch","Checklist, go live","--orange",5.8,.9],["Grow","Ads, reports, tweaks","--pink",6.5,1.5]];
 $("#gantt").innerHTML=G.map(([t,s,c,a,w],i)=>`<div class="gr"><div><b>${t}</b><small>${s}</small></div><div class="gtrack"><span class="gbar" style="--c:var(${c});left:${a/8*100}%;width:${w/8*100}%;transition-delay:${i*120}ms">${w>1?t:""}</span></div></div>`).join("");
@@ -140,13 +143,13 @@ $("#week").innerHTML=[["Mon","Plan & report","Review last week's numbers and agr
   ["Wed","Build","Development, integrations and testing on a private preview link.","browser","--green"],
   ["Thu","Ads & optimise","New creatives tested, budgets moved to what's working.","target","--orange"],
   ["Fri","Review & update","A short written update: done, next, and anything we need from you.","chat","--pink"]]
- .map((d,i)=>`<div class="day g r" style="--d:${i}"><span class="dn">${d[0]}</span><h4>${d[1]}</h4><p>${d[2]}</p><span class="ic sm" style="--c:var(${d[4]})">${ico(d[3])}</span></div>`).join("");
+ .map((d,i)=>`<div class="day g r" style="--d:${i}"><span class="dn">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p><span class="ic sm" style="--c:var(${d[4]})">${ico(d[3])}</span></div>`).join("");
 
 $("#tools").innerHTML=[["target","--blue","Ads & analytics",["Meta Ads Manager","Business Suite","Google Ads","Meta Pixel","Google Analytics","Semrush"]],
   ["pen","--purple","Design",["Photoshop","Figma","Canva","AI image tools"]],
   ["browser","--green","Build",["Next.js","React","TypeScript","WordPress","Supabase","Tailwind CSS","Vercel"]],
   ["chat","--orange","Collaboration",["WhatsApp","Google Meet","Google Drive","GitHub"]]]
- .map((c,i)=>`<div class="toolcol g r" style="--d:${i};--c:var(${c[1]})"><div class="th"><span class="ic sm">${ico(c[0])}</span><h4>${c[2]}<small>${c[3].length} tools</small></h4></div><ul>${c[3].map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
+ .map((c,i)=>`<div class="toolcol g r" style="--d:${i};--c:var(${c[1]})"><div class="th"><span class="ic sm">${ico(c[0])}</span><h3>${c[2]}<small>${c[3].length} tools</small></h3></div><ul>${c[3].map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
 
 $("#check").innerHTML=[["Mobile tested","Phones, tablets, desktops"],["Fast loading","Images optimised, speed checked"],["SSL & HTTPS","Secure by default"],["2FA on accounts","Pages, hosting, domains"],
   ["Tracking verified","Pixel and analytics events firing"],["SEO basics","Titles, meta, sitemap, Open Graph"],["Backups","Restorable copy before launch"],["Full handover","Logins and access transferred to you"]]

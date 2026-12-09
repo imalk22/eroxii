@@ -11,31 +11,31 @@ const SERVICES=[
   {t:"Web Tools & Services",c:"--ink-2",i:"wrench",d:"Calculators, dashboards and small tools that bring in customers or save your team hours every week.",x:"Custom tools · Integrations · Automation"},
   {t:"HR & Attendance Systems",c:"--indigo",i:"user",d:"One place for attendance, leave, staff tasks and reminders, onboarding, documents and performance reviews, set up for your company's policies and your team's phones.",x:"Clock in/out · Leave · Tasks & reminders · Onboarding · Payroll-ready reports",link:"/hr-suite"}
 ];
-const n=(p,k)=>Array.from({length:k},(_,i)=>`images/${p}-${i+1}`);
+const n=(p,k)=>Array.from({length:k},(_,i)=>`/images/${p}-${i+1}`);
 const WORK=[
   {k:"web",t:"Websites",items:[...n("web",11)].map((s,i)=>({src:s+(i===1?".jpg":".png"),cap:"Website design & development"}))},
   {k:"concepts",t:"Web Concepts",subs:[
     ["ironcrest","Construction"],["apex","Sports club"],["lotusbay","Resort"],["brightsmile","Dental"],["emberoak","Restaurant"],
     ["northline","Logistics"],["keystone","Real estate"],["voltway","EV dealer"],["petalry","Florist"],["brightpath","Academy"]
-  ].map(([id,t])=>({t,items:["Home","Listings","Detail page","Booking","Dashboard","Contact"].map((p,i)=>({src:`concepts/out/${id}/${id}-0${i+1}.jpg`,cap:`Concept · ${t} · ${p}`,wide:true}))}))},
+  ].map(([id,t])=>({t,items:["Home","Listings","Detail page","Booking","Dashboard","Contact"].map((p,i)=>({src:`/concepts/out/${id}/${id}-0${i+1}.jpg`,cap:`Concept · ${t} · ${p}`,wide:true}))}))},
   {k:"ads",t:"Social Ads",items:n("ads",10).map(s=>({src:s+".png",cap:"Social media ad campaign"}))},
   {k:"brand",t:"Branding & Posts",items:n("brand",12).map(s=>({src:s+".png",cap:"Branding & content design"}))},
   {k:"ai",t:"AI Creatives",items:n("ai",5).map(s=>({src:s+".jpg",cap:"AI ad creative"}))},
   {k:"pos",t:"POS Systems",subs:[
-    {t:"Restaurant",items:["Dashboard","Order management","POS interface","Purchases","Reservations","Restaurant website"].map((c,i)=>({src:`images/pos-restaurant-${i+1}.jpg`,cap:"Restaurant POS · "+c}))},
-    {t:"Pharmacy",items:["Dashboard","POS","Sales history","Profit & loss","Cash management","Thermal invoice"].map((c,i)=>({src:`images/pos-pharmacy-${i+1}.png`,cap:"Pharmacy POS · "+c}))},
-    {t:"Fashion",items:["Dashboard","Products","Add product","Warehouses"].map((c,i)=>({src:`images/pos-fashion-${i+1}.png`,cap:"Fashion POS · "+c}))},
-    {t:"Electronics",items:["Dashboard","Orders","Invoices","Customers"].map((c,i)=>({src:`images/pos-electronics-${i+1}.jpg`,cap:"Electronics POS · "+c}))}
+    {t:"Restaurant",items:["Dashboard","Order management","POS interface","Purchases","Reservations","Restaurant website"].map((c,i)=>({src:`/images/pos-restaurant-${i+1}.jpg`,cap:"Restaurant POS · "+c}))},
+    {t:"Pharmacy",items:["Dashboard","POS","Sales history","Profit & loss","Cash management","Thermal invoice"].map((c,i)=>({src:`/images/pos-pharmacy-${i+1}.png`,cap:"Pharmacy POS · "+c}))},
+    {t:"Fashion",items:["Dashboard","Products","Add product","Warehouses"].map((c,i)=>({src:`/images/pos-fashion-${i+1}.png`,cap:"Fashion POS · "+c}))},
+    {t:"Electronics",items:["Dashboard","Orders","Invoices","Customers"].map((c,i)=>({src:`/images/pos-electronics-${i+1}.jpg`,cap:"Electronics POS · "+c}))}
   ]},
   {k:"mobile",t:"Mobile Apps",items:n("mobile",8).map(s=>({src:s+".png",cap:"Mobile app design"}))},
   // Studio sets rendered by concepts/render-studio.js
   ...[["tools","Web Tools",9,"Live web tool"],["logos","Logo Concepts",10,"Concept · Logo design"],["patterns","Patterns",20,"Concept · Pattern design"],["flyers","Flyers",6,"Concept · Flyer design"],
       ["fbads","Ad Concepts",8,"Concept · Facebook ad"],["strategy","Ad Strategy",9,"Eroxii playbook · Facebook ads"]]
-    .map(([k,t,c,cap])=>({k,t,studio:true,items:Array.from({length:c},(_,i)=>({src:`concepts/studio/web/${k}-${String(i+1).padStart(2,"0")}.jpg`,cap,wide:true}))}))
+    .map(([k,t,c,cap])=>({k,t,studio:true,items:Array.from({length:c},(_,i)=>({src:`/concepts/studio/web/${k}-${String(i+1).padStart(2,"0")}.jpg`,cap,wide:true}))}))
 ];
 // Gallery shows the Eroxii showcase slides (rendered by concepts/render-showcase.js), in the same order as the raw images.
 {const ORDER=["web","tools","concepts","pos","mobile","ads","fbads","strategy","brand","logos","patterns","flyers","ai"];WORK.sort((a,b)=>ORDER.indexOf(a.k)-ORDER.indexOf(b.k))}
-WORK.forEach(w=>{if(w.k==="concepts"||w.studio)return;let i=0;(w.subs?w.subs.flatMap(s=>s.items):w.items).forEach(it=>{it.src=`concepts/showcase/web/${w.k}-${String(++i).padStart(2,"0")}.jpg`;it.wide=true})});
+WORK.forEach(w=>{if(w.k==="concepts"||w.studio)return;let i=0;(w.subs?w.subs.flatMap(s=>s.items):w.items).forEach(it=>{it.src=`/concepts/showcase/web/${w.k}-${String(++i).padStart(2,"0")}.jpg`;it.wide=true})});
 const REEL1=["web-3.png","brand-3.png","pos-restaurant-1.jpg","ads-2.png","mobile-1.png","ai-1.jpg","web-9.png"];
 const REEL2=["brand-7.png","pos-pharmacy-1.png","mobile-6.png","brand-11.png","web-5.png","pos-electronics-3.jpg","ai-3.jpg"];
 const PROJECTS=[
@@ -59,25 +59,25 @@ const PROJECTS=[
    pts:["Composites background, body, eyes and accessory layers.","Weighted rarity per trait.","Outputs ERC-721-style metadata that's ready for launch."],tags:["Python","NFT"]},
   {t:"CITSL",k:"Professional institute website",cat:"client",c:"--blue",i:"cap",url:"https://citsl.lk",d:"Website for the Chartered Institute of Taxation of Sri Lanka, the statutory body for tax professionals, with its chartered tax courses and member information.",
    pts:["Clear pathways through the chartered tax course levels.","Course, membership and institute information in one place.","Responsive layout that works for students on mobile."],tags:["Website","Education"]},
-  {t:"Keystone Realty",k:"Real estate website",cat:"web",c:"--purple",i:"grid",cover:"concepts/out/keystone/keystone-01.jpg",d:"Property site for villas, apartments and land with fast search, maps and agent profiles.",
+  {t:"Keystone Realty",k:"Real estate website",cat:"web",c:"--purple",i:"grid",cover:"/concepts/out/keystone/keystone-01.jpg",d:"Property site for villas, apartments and land with fast search, maps and agent profiles.",
    pts:["Instant search across buy, rent and new projects.","Map view for every listing.","Agent profiles and enquiry forms."],tags:["Next.js","Algolia","Mapbox"]},
-  {t:"Ironcrest Builders",k:"Construction company website",cat:"web",c:"--orange",i:"box",cover:"concepts/out/ironcrest/ironcrest-01.jpg",d:"Commercial and residential builder site with a filterable project portfolio, safety record and quote requests.",
+  {t:"Ironcrest Builders",k:"Construction company website",cat:"web",c:"--orange",i:"box",cover:"/concepts/out/ironcrest/ironcrest-01.jpg",d:"Commercial and residential builder site with a filterable project portfolio, safety record and quote requests.",
    pts:["Project portfolio filtered by sector, city and status.","Safety record and delivery stats up front.","Quote request flow and careers page."],tags:["Next.js","Sanity CMS","Tailwind"]},
-  {t:"Petalry",k:"Flower delivery e-commerce",cat:"web",c:"--pink",i:"bag",cover:"concepts/out/petalry/petalry-01.jpg",d:"Online flower shop with same-day delivery across Colombo, subscriptions and order tracking.",
+  {t:"Petalry",k:"Flower delivery e-commerce",cat:"web",c:"--pink",i:"bag",cover:"/concepts/out/petalry/petalry-01.jpg",d:"Online flower shop with same-day delivery across Colombo, subscriptions and order tracking.",
    pts:["Shop by occasion with same-day delivery slots.","Flower subscriptions and wedding enquiries.","Order tracking and email follow-ups."],tags:["Shopify","PayHere","Klaviyo"]},
-  {t:"Apex Arena",k:"Sports academy website",cat:"web",c:"--green",i:"target",cover:"concepts/out/apex/apex-01.jpg",d:"Booking and membership site for a multi-sport arena with football, cricket, futsal and swimming academies.",
+  {t:"Apex Arena",k:"Sports academy website",cat:"web",c:"--green",i:"target",cover:"/concepts/out/apex/apex-01.jpg",d:"Booking and membership site for a multi-sport arena with football, cricket, futsal and swimming academies.",
    pts:["Academy programmes for every age group.","Fixtures, facilities and floodlit pitch booking.","Online membership with card payments."],tags:["React","Node.js","Stripe"]},
-  {t:"Northline Logistics",k:"Logistics company website",cat:"web",c:"--indigo",i:"car",cover:"concepts/out/northline/northline-01.jpg",d:"Freight, warehousing and last-mile delivery site with live shipment tracking.",
+  {t:"Northline Logistics",k:"Logistics company website",cat:"web",c:"--indigo",i:"car",cover:"/concepts/out/northline/northline-01.jpg",d:"Freight, warehousing and last-mile delivery site with live shipment tracking.",
    pts:["Services for trucking, bonded warehousing and same-day delivery.","Shipment tracking by reference number.","Island-wide network map."],tags:["Next.js","PostgreSQL","Mapbox"]},
-  {t:"BrightSmile Dental",k:"Dental clinic website",cat:"web",c:"--blue",i:"spark",cover:"concepts/out/brightsmile/brightsmile-01.jpg",d:"Family and cosmetic dental clinic site with treatments, clear prices and online appointments.",
+  {t:"BrightSmile Dental",k:"Dental clinic website",cat:"web",c:"--blue",i:"spark",cover:"/concepts/out/brightsmile/brightsmile-01.jpg",d:"Family and cosmetic dental clinic site with treatments, clear prices and online appointments.",
    pts:["Treatment pages with upfront pricing.","Dentist profiles and evening appointment booking.","SMS reminders for booked patients."],tags:["Next.js","Supabase","Twilio SMS"]},
-  {t:"Lotus Bay Resort",k:"Hotel & resort website",cat:"web",c:"--teal",i:"pin",cover:"concepts/out/lotusbay/lotusbay-01.jpg",d:"Beachfront resort site with room showcases, dining, experiences and direct booking.",
+  {t:"Lotus Bay Resort",k:"Hotel & resort website",cat:"web",c:"--teal",i:"pin",cover:"/concepts/out/lotusbay/lotusbay-01.jpg",d:"Beachfront resort site with room showcases, dining, experiences and direct booking.",
    pts:["Rooms and suites with galleries and rates.","Experiences, dining and seasonal offers.","Direct booking to cut OTA commission."],tags:["Next.js","Headless WordPress","Booking API"]},
-  {t:"Ember & Oak",k:"Restaurant website",cat:"web",c:"--red",i:"candle",cover:"concepts/out/emberoak/emberoak-01.jpg",d:"Wood-fired restaurant site with a seasonal menu, table reservations, events and online ordering.",
+  {t:"Ember & Oak",k:"Restaurant website",cat:"web",c:"--red",i:"candle",cover:"/concepts/out/emberoak/emberoak-01.jpg",d:"Wood-fired restaurant site with a seasonal menu, table reservations, events and online ordering.",
    pts:["Seasonal menu that staff can update themselves.","Table reservations and private events.","Online ordering with local payments."],tags:["Next.js","Sanity CMS","PayHere"]},
-  {t:"Voltway Motors",k:"EV dealership website",cat:"web",c:"--green",i:"car",cover:"concepts/out/voltway/voltway-01.jpg",d:"Electric vehicle dealership site with model pages, test-drive booking, charging and finance info.",
+  {t:"Voltway Motors",k:"EV dealership website",cat:"web",c:"--green",i:"car",cover:"/concepts/out/voltway/voltway-01.jpg",d:"Electric vehicle dealership site with model pages, test-drive booking, charging and finance info.",
    pts:["Interactive model pages with specs and range.","Test drive booking and finance calculator.","Home charging and service information."],tags:["Next.js","Three.js","Stripe"]},
-  {t:"Brightpath Academy",k:"Education institute website",cat:"web",c:"--orange",i:"cap",cover:"concepts/out/brightpath/brightpath-01.jpg",d:"College site for IT, business and language courses with admissions and a student portal.",
+  {t:"Brightpath Academy",k:"Education institute website",cat:"web",c:"--orange",i:"cap",cover:"/concepts/out/brightpath/brightpath-01.jpg",d:"College site for IT, business and language courses with admissions and a student portal.",
    pts:["Course catalogue with weekend and online batches.","Online admissions and enquiry flow.","Student portal for enrolled learners."],tags:["Laravel","MySQL","Tailwind"]},
   {t:"Cloud & Virtualisation",k:"Azure · Docker · Hyper-V",cat:"security",c:"--teal",i:"cloud",d:"Windows Server on Azure, WordPress in Docker, and a high-availability Hyper-V cluster.",
    pts:["Windows Server 2022 deployed on Microsoft Azure.","Migrated WordPress into Docker and published the image to Docker Hub.","A Hyper-V high-availability cluster that keeps services running if a server fails."],tags:["Azure","Docker","Hyper-V"]}
@@ -115,23 +115,23 @@ PROJECTS.forEach(p=>p.slug=slug(p.t));
 
 /* ===== People ===== */
 // Founder photo: images/founder.jpg (from the public GitHub profile). Replace the file to update it.
-const FOUNDER={name:"Imesh Samintha",role:"Founder & Lead Strategist",photo:"images/founder.jpg",
+const FOUNDER={name:"Imesh Samintha",role:"Founder & Lead Strategist",photo:"/images/founder.jpg",
   bio:["I started Eroxii in Colombo to give businesses one partner for the whole journey online: the ads that bring people in, the page and posts that build trust, and the website and systems that turn visitors into customers.",
        "Since 2021 I've run Meta campaigns, built websites and POS systems, designed content and supported NFT launches for clients in Sri Lanka and abroad. Security is built into everything we ship, from 2FA on your ad accounts to the code behind your website."],
   facts:[["pin","Based in","Colombo, Sri Lanka"],["target","Focus","Meta ads · Web · Growth systems"],["shield","Approach","Secure, fast, measurable"]],
   quote:"Every project should leave the client with more customers, and a system they actually understand."};
 // Team members: add real people only, with their permission. One object each, photo in images/team/.
-// Example: {name:"Full Name",role:"Graphic Designer",photo:"images/team/name.jpg",line:"Posts, ads & brand kits",in:"https://linkedin.com/in/…"}
+// Example: {name:"Full Name",role:"Graphic Designer",photo:"/images/team/name.jpg",line:"Posts, ads & brand kits",in:"https://linkedin.com/in/…"}
 const TEAM=[
- {name:"Ayodha Silva",photo:"images/team/ayodha.jpg"},
- {name:"Tharun Weerasooriya",photo:"images/team/tharun.jpg"},
- {name:"Lasan Pathirana",photo:"images/team/lasan.jpg"},
- {name:"Amod Silva",photo:"images/team/amod.jpg"},
- {name:"Rathika Edirisinghe",photo:"images/team/rathika.jpg"},
- {name:"Rashika Dissanayake",photo:"images/team/rashika.jpg"},
- {name:"Ruwan De Zoysa",photo:"images/team/ruwan.jpg"},
- {name:"Pavan Abeysooriya",photo:"images/team/pavan.jpg"},
- {name:"Ameesha Pathirana",photo:"images/team/ameesha.jpg"},
+ {name:"Ayodha Silva",photo:"/images/team/ayodha.jpg"},
+ {name:"Tharun Weerasooriya",photo:"/images/team/tharun.jpg"},
+ {name:"Lasan Pathirana",photo:"/images/team/lasan.jpg"},
+ {name:"Amod Silva",photo:"/images/team/amod.jpg"},
+ {name:"Rathika Edirisinghe",photo:"/images/team/rathika.jpg"},
+ {name:"Rashika Dissanayake",photo:"/images/team/rashika.jpg"},
+ {name:"Ruwan De Zoysa",photo:"/images/team/ruwan.jpg"},
+ {name:"Pavan Abeysooriya",photo:"/images/team/pavan.jpg"},
+ {name:"Ameesha Pathirana",photo:"/images/team/ameesha.jpg"},
 ];
 
 /* ===== Packages: Launch / Grow / Scale per service (same order as SERVICES) ===== */

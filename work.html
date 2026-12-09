@@ -13,23 +13,27 @@
 <script src="assets/data.js"></script>
 <!-- seo:start -->
 <link rel="canonical" href="https://www.eroxii.space/work">
+<link rel="alternate" hreflang="en" href="https://www.eroxii.space/work">
+<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/work">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eroxii">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="en_GB">
-<meta property="og:locale:alternate" content="en_LK">
-<link rel="alternate" hreflang="en" href="https://www.eroxii.space/work">
-<link rel="alternate" hreflang="x-default" href="https://www.eroxii.space/work">
 <meta property="og:url" content="https://www.eroxii.space/work">
 <meta property="og:title" content="Portfolio: Websites, Ads &amp; Branding | Eroxii">
 <meta property="og:description" content="Websites, web tools, POS systems, Facebook ad campaigns, branding and AI creatives built by Eroxii for clients in Sri Lanka and around the world.">
 <meta property="og:image" content="https://www.eroxii.space/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eroxii: websites, ads, HR systems and apps">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portfolio: Websites, Ads &amp; Branding | Eroxii">
+<meta name="twitter:description" content="Websites, web tools, POS systems, Facebook ad campaigns, branding and AI creatives built by Eroxii for clients in Sri Lanka and around the world.">
+<meta name="twitter:image" content="https://www.eroxii.space/images/og-image.jpg">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.eroxii.space/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://www.eroxii.space/work"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://www.eroxii.space/work", "name": "Eroxii portfolio", "hasPart": [{"@type": "CreativeWork", "name": "HDB", "url": "https://www.eroxii.space/work/hdb"}, {"@type": "CreativeWork", "name": "Genetics Fitness", "url": "https://www.eroxii.space/work/genetics-fitness"}, {"@type": "CreativeWork", "name": "Bitloom", "url": "https://www.eroxii.space/work/bitloom"}, {"@type": "CreativeWork", "name": "TinWise", "url": "https://www.eroxii.space/work/tinwise"}, {"@type": "CreativeWork", "name": "Trading Management", "url": "https://www.eroxii.space/work/trading-management"}, {"@type": "CreativeWork", "name": "Promptory", "url": "https://www.eroxii.space/work/promptory"}, {"@type": "CreativeWork", "name": "CIT Student Hub", "url": "https://www.eroxii.space/work/cit-student-hub"}, {"@type": "CreativeWork", "name": "ExamLens", "url": "https://www.eroxii.space/work/examlens"}, {"@type": "CreativeWork", "name": "NFT Generator", "url": "https://www.eroxii.space/work/nft-generator"}, {"@type": "CreativeWork", "name": "CITSL", "url": "https://www.eroxii.space/work/citsl"}, {"@type": "CreativeWork", "name": "Keystone Realty", "url": "https://www.eroxii.space/work/keystone-realty"}, {"@type": "CreativeWork", "name": "Ironcrest Builders", "url": "https://www.eroxii.space/work/ironcrest-builders"}, {"@type": "CreativeWork", "name": "Petalry", "url": "https://www.eroxii.space/work/petalry"}, {"@type": "CreativeWork", "name": "Apex Arena", "url": "https://www.eroxii.space/work/apex-arena"}, {"@type": "CreativeWork", "name": "Northline Logistics", "url": "https://www.eroxii.space/work/northline-logistics"}, {"@type": "CreativeWork", "name": "BrightSmile Dental", "url": "https://www.eroxii.space/work/brightsmile-dental"}, {"@type": "CreativeWork", "name": "Lotus Bay Resort", "url": "https://www.eroxii.space/work/lotus-bay-resort"}, {"@type": "CreativeWork", "name": "Ember & Oak", "url": "https://www.eroxii.space/work/ember-and-oak"}, {"@type": "CreativeWork", "name": "Voltway Motors", "url": "https://www.eroxii.space/work/voltway-motors"}, {"@type": "CreativeWork", "name": "Brightpath Academy", "url": "https://www.eroxii.space/work/brightpath-academy"}, {"@type": "CreativeWork", "name": "Cloud & Virtualisation", "url": "https://www.eroxii.space/work/cloud-and-virtualisation"}]}</script>
 <!-- seo:end -->
 </head>
 <body data-page="work">
@@ -98,7 +102,7 @@ let lx=null;lb.addEventListener("touchstart",e=>lx=e.touches[0].clientX,{passive
 lb.addEventListener("touchend",e=>{if(lx===null)return;const dx=e.changedTouches[0].clientX-lx;if(Math.abs(dx)>50)show(li+(dx<0?1:-1));lx=null});
 
 // Project cards → case-study pages
-$("#grid").innerHTML=PROJECTS.map((p,i)=>`<a class="card g r" style="--c:${col(p.c)};--d:${i%2}" href="/project?p=${p.slug}">
+$("#grid").innerHTML=PROJECTS.map((p,i)=>`<a class="card g r" style="--c:${col(p.c)};--d:${i%2}" href="/work/${p.slug}">
   <div class="top"><span class="ic">${ico(p.i)}</span>${p.url?`<span class="chip"><span class="dot"></span>Live</span>`:""}</div>
   <div class="card-body"><div class="tt"><h3>${esc(p.t)}</h3><span class="kind">${esc(p.k)}</span></div><p>${esc(p.d)}</p>
   <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}<span class="tag" style="margin-left:auto;color:var(--blue-ink)">Case study →</span></div></div></a>`).join("");
